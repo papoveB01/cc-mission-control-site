@@ -48,7 +48,7 @@
 <main id="main">
 
 <section id="top" class="hero wrap">
-  <p class="kicker">A plugin for Claude Code · free and source-available</p>
+  <p class="kicker">A plugin for Claude Code · free, under the Elastic License 2.0</p>
   <h1>Know what every agent in your session is doing.</h1>
   <div class="hero-row">
     <p class="lede">CC Mission Control opens a live dashboard next to Claude Code. It shows the main thread and each subagent, how full each context window is, every tool call, and what the session costs. It runs on your machine and only watches.</p>
@@ -243,10 +243,10 @@
             <li>Skills for AI governance and the software development lifecycle (SDLC)</li>
             <li>Sign-in with Microsoft Entra ID or Google for people viewing history</li>
           </ul>
-          <span class="btn btn-ghost btn-soon" aria-disabled="true">Contact us about Pro: details coming soon</span>
+          <a class="btn btn-ghost" href="#contact">Contact us about Pro</a>
         </article>
       </div>
-      <p class="plans-note">Both editions are source-available under the Elastic License 2.0.</p>
+      <p class="plans-note">Both editions are free to use under the Elastic License 2.0.</p>
     </div>
   </div>
 </section>
@@ -256,7 +256,7 @@
     <div>
       <h2>Install</h2>
       <p>Run these inside Claude Code, then start a new session. Requires <a href="https://docs.astral.sh/uv/">uv</a>, which also supplies Python if needed. Works on macOS, Linux and Windows (Windows support is new).</p>
-      <p class="fine">This installs the free edition, source-available under the Elastic License 2.0. Pro is coming soon.</p>
+      <p class="fine">This installs the free edition, free under the Elastic License 2.0. Pro is coming soon.</p>
     </div>
     <div>
 <pre id="install-cmds">/plugin marketplace add papoveB01/cc-mission-control
@@ -285,8 +285,44 @@
       <details><summary>Does it work with background subagents?</summary><p>Yes. Each subagent gets its own row, linked to the call that started it, with its own context gauge and tool calls.</p></details>
       <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table, always marked with ~. Use them as a guide, not as a bill.</p></details>
       <details><summary>What stays free?</summary><p>Everything that runs on one computer: the live dashboard, Conventions, cost and efficiency, and your History and Reports, on that same computer. Pro adds history across several machines and sharing it with other people.</p></details>
-      <details><summary>Is it open source?</summary><p>It is free and source-available under the Elastic License 2.0. You can use it at no cost; the license does not allow offering it to others as a managed service.</p></details>
+      <details><summary>Is it open source?</summary><p>It is free, under the Elastic License 2.0, which is not an open-source license. You can use it at no cost; the license does not allow offering it to others as a managed service.</p></details>
       <details><summary>Is there a desktop app?</summary><p>Yes. A desktop app for macOS and Windows is part of Pro.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap" style="padding-bottom: 112px" aria-labelledby="contact-h">
+  <div class="split">
+    <div class="label"><p class="num">08</p><h2 id="contact-h">Contact</h2></div>
+    <div class="body">
+      <p class="intro">Questions about Pro, a team setup, or something else? Send a note and we'll reply by email.</p>
+      <!-- Delivery: Web3Forms forwards submissions by email. The access key is public by design; it only identifies the inbox. Without JavaScript the form posts directly. -->
+      <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <div class="field-row">
+          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        </div>
+        <label class="field"><span>Company <em>optional</em></span><input type="text" name="company" autocomplete="organization" maxlength="160"></label>
+        <label class="field"><span>Topic</span>
+          <select name="topic">
+            <option>Pro</option>
+            <option>Team setup</option>
+            <option>Question about the free plugin</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="field"><span>Message</span><textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+        <input type="hidden" name="access_key" value="03e41ecd-2f67-4105-9ac2-33ed53d7d860">
+        <input type="hidden" name="subject" value="CC Mission Control: new contact message">
+        <input type="hidden" name="from_name" value="CC Mission Control website">
+        <input type="hidden" name="redirect" value="https://papoveb01.github.io/cc-mission-control-site/#contact">
+        <label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="fine">Your message is forwarded to us by email through Web3Forms. We use it only to reply to you.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -306,6 +342,7 @@
       <a href="#conventions">Conventions</a>
       <a href="#plans">Free and Pro</a>
       <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </footer>

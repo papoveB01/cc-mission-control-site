@@ -12,3 +12,39 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
     });
   });
 });
+
+// Contact form: send through Web3Forms as JSON and show the result inline.
+// Without JavaScript the form posts to the same service directly.
+(function () {
+  var form = document.getElementById("contact-form");
+  if (!form || !window.fetch) return;
+  var status = document.getElementById("form-status");
+  var button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (form.elements.botcheck.checked) return;
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name && el.name !== "redirect" && el.name !== "botcheck") data[el.name] = el.value;
+    });
+    button.disabled = true;
+    status.className = "form-status";
+    status.textContent = "Sending…";
+    fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+      .then(function (res) {
+        if (res.ok && String(res.body.success) === "true") {
+          form.reset();
+          status.textContent = "Thanks, your message is on its way. We'll reply by email.";
+        } else { throw new Error(res.body.message || "failed"); }
+      })
+      .catch(function () {
+        status.className = "form-status error";
+        status.textContent = "Sorry, the message could not be sent. Please try again in a moment.";
+      })
+      .then(function () { button.disabled = false; });
+  });
+})();

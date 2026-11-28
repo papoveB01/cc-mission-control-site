@@ -140,8 +140,6 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .facts-table td { padding: 18px 0; color: var(--ink-2); }
 .facts-table code { font-size: 14px; }
 
-.btn-soon { cursor: default; color: var(--muted); }
-.btn-soon:hover { background: var(--paper); color: var(--muted); }
 
 /* Free and Pro */
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
@@ -181,6 +179,20 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
 .faq summary { cursor: pointer; font-weight: 600; font-size: 18px; min-height: 28px; }
 .faq details p { margin-top: 10px; color: var(--ink-2); max-width: 640px; }
+
+/* Contact form */
+.contact-form { max-width: 720px; display: grid; gap: 18px; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.field { display: grid; gap: 6px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.field em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.field input, .field select, .field textarea { font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); background: var(--white); border: 1px solid var(--frame); border-radius: 6px; padding: 11px 12px; width: 100%; box-sizing: border-box; }
+.field textarea { resize: vertical; min-height: 132px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.form-status { font-size: 15px; color: var(--ink-2); }
+.form-status.error { color: var(--warn-ink); }
+.contact-form .fine { font-size: 14px; color: var(--muted); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--ink); }
