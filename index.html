@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC Mission Control: a live dashboard for Claude Code agents</title>
+<meta name="description" content="A free plugin for Claude Code that shows every agent in your session: subagents, context usage, tool calls and estimated cost. Runs on 127.0.0.1 and only watches.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://papoveb01.github.io/cc-mission-control-site/">
+<!-- Social previews: absolute URLs. Update them if the site moves to its own domain. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://papoveb01.github.io/cc-mission-control-site/">
+<meta property="og:title" content="CC Mission Control">
+<meta property="og:description" content="Know what every agent in your Claude Code session is doing. Subagents, context and tool calls, live on your machine.">
+<meta property="og:image" content="https://papoveb01.github.io/cc-mission-control-site/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="3" stroke="#15171a" stroke-width="2"/><rect x="5" y="13" width="3" height="4" fill="#15171a"/><rect x="9.5" y="9" width="3" height="8" fill="#15171a"/><rect x="14" y="5" width="3" height="12" fill="#c2410c"/></svg>
+      CC Mission Control
+    </a>
+    <div class="nav-links">
+      <a href="#shows">What it shows</a>
+      <a href="#conventions">Conventions</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#plans">Free and Pro</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <div class="nav-end">
+      <a class="btn" href="#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section id="top" class="hero wrap">
+  <p class="kicker">A plugin for Claude Code · free and source-available</p>
+  <h1>Know what every agent in your session is doing.</h1>
+  <div class="hero-row">
+    <p class="lede">CC Mission Control opens a live dashboard next to Claude Code. It shows the main thread and each subagent, how full each context window is, every tool call, and what the session costs. It runs on your machine and only watches.</p>
+    <div class="cta">
+      <a class="btn btn-lg" href="#install">Install the plugin</a>
+      <a class="link" href="#shows">See what it shows</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Dashboard screenshot">
+  <figure>
+    <img class="shot" src="assets/live-needs-you.jpg" width="1440" height="759" alt="The Live view: a yellow Needs you banner says fraud-scoring needs permission to use Edit; below it, each project is a cluster of session globes with context rings and subagents, and a side panel explains the wait.">
+    <figcaption>Live view. One session is paused on a permission prompt; the banner and side panel say which one and what to do.</figcaption>
+  </figure>
+  <dl class="facts">
+    <div><dt>Runs on</dt><dd>127.0.0.1 only</dd></div>
+    <div><dt>Changes to your session</dt><dd>None. It only watches.</dd></div>
+    <div><dt>Secrets</dt><dd>Redacted before storage</dd></div>
+    <div><dt>Setup</dt><dd>Two commands</dd></div>
+  </dl>
+</section>
+
+<section id="shows" class="section wrap">
+  <div class="split">
+    <div class="label"><p class="num">01</p><h2>What it shows</h2></div>
+    <div class="body">
+      <p class="intro">When several agents work at once, the terminal shows you one stream of text. The dashboard gives each agent its own row.</p>
+      <div class="spec">
+        <div class="spec-row"><h3>Every agent, one row each</h3><p>Status, current task, what it is doing right now, a context bar, call count, cost and time. Agents that need you sort to the top.</p></div>
+        <div class="spec-row"><h3>Context, per model</h3><p>Each gauge is scaled to that model's real window, 1M or 200K. A session past 70% moves to the front of the list, so you can compact it in time.</p></div>
+        <div class="spec-row"><h3>Every tool call</h3><p>Name, summary, status and duration, on a timeline that makes parallel work visible. Open any call to read its full input and output, with secrets already masked.</p></div>
+        <div class="spec-row"><h3>Cost, as an estimate</h3><p>Per agent, per session and per task, from token counts and a dated price table. On a Max plan it shows the API-equivalent value your plan covers.</p></div>
+        <div class="spec-row"><h3>Task efficiency</h3><p>Finished tasks are rated efficient, typical or wasteful against your own similar tasks, with the reasons: retries, repeated reads, tokens per action, cache reuse.</p></div>
+        <div class="spec-row"><h3>All your sessions</h3><p>Each Claude Code session on the machine is a tab, grouped by project, with combined totals and one activity feed in plain language.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pair">
+    <figure>
+      <img class="shot-sm" src="assets/live-constellation.jpg" width="1440" height="759" loading="lazy" alt="The Live constellation: four projects, each session a globe with a context ring and running subagents around it, plus a detail panel listing each agent and its calls.">
+      <figcaption>Live: one cluster per project, one globe per session. The ring is context; the dots are subagents.</figcaption>
+    </figure>
+    <figure>
+      <img class="shot-sm" src="assets/all-sessions-graph.jpg" width="1440" height="759" loading="lazy" alt="The All sessions view: summary tiles for needs you, active agents, tasks, errors, context peak and cost, a graph of sessions, and an activity feed showing permission requests.">
+      <figcaption>All sessions: totals across the machine and a feed that says what happened, in words.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="stuck">
+  <div class="split">
+    <div class="label"><p class="num">02</p><h2 id="stuck">When an agent is stuck</h2></div>
+    <div class="body example">
+      <p>A subagent waiting on a permission prompt is easy to miss. The dashboard puts it at the top and tells you exactly what it is asking for, along with the rules Claude Code would accept and how broad each one is. It never answers for you.</p>
+      <div class="panel" role="group" aria-label="Example permission wait">
+        <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
+        <div class="panel-grid">
+          <span class="k">Agent</span><span>reviewer, a subagent of main</span>
+          <span class="k">Tool</span><span>Bash</span>
+          <span class="k">Command</span><code>npm test -- --run</code>
+        </div>
+        <div class="rules">
+          <div class="rule"><code>Bash(npm test:*)</code><span>narrow</span></div>
+          <div class="rule broad"><code>Bash(npm:*)</code><span>broad: any npm command</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="conventions" class="band-white">
+  <div class="section wrap">
+    <div class="split">
+      <div class="label"><p class="num">03</p><h2>Conventions</h2></div>
+      <div class="body">
+        <p class="big-lede">Your agents follow your CLAUDE.md. Conventions checks whether it tells them enough.</p>
+        <p class="sub-lede">For every project you work in, the Conventions page reads the CLAUDE.md files, skills and settings, and checks them against 19 rules of an agentic development process. Each project gets a score out of 100 and a list of what is covered and what is missing.</p>
+      </div>
+    </div>
+    <figure class="conv-shot">
+      <img class="shot" src="assets/conventions-report.jpg" width="1440" height="703" loading="lazy" alt="The Conventions page: four sample projects with scores from 0 to 54 out of 100; payments-api is open, showing its CLAUDE.md source and missing rules such as Risk tiers, with suggested text and an Add to CLAUDE.md button.">
+      <figcaption>Each project gets a score. payments-api covers roles, worktrees, tests and secrets, but has no risk tiers yet.</figcaption>
+    </figure>
+    <div class="four">
+      <div><h3>Covered or missing</h3><p>Each rule says where your files already cover it. Hooks, deny rules and ask rules in your settings count too.</p></div>
+      <div><h3>Suggested text</h3><p>A missing rule comes with text to adapt. Fill in the placeholders for your team; nothing is guessed for you.</p></div>
+      <div><h3>Add, then undo if you like</h3><p>Add to CLAUDE.md shows exactly what will be appended first, keeps a backup and offers Undo. Nothing is committed.</p></div>
+      <div><h3>Yours to tune</h3><p>Mark a rule Not applicable, or point <code>CCMC_CONVENTION_RUBRIC</code> at your own rubric to replace or extend the built-in one.</p></div>
+    </div>
+    <div class="rules-row">
+      <div class="rules-list">
+        <h3>The 19 rules</h3>
+        <ol>
+          <li>What the project is</li>
+          <li>Build and test commands</li>
+          <li>Roles and who decides</li>
+          <li>Model per role</li>
+          <li>Isolated workspaces</li>
+          <li>Risk tiers</li>
+          <li>Independent review</li>
+          <li>Tests that prove the fix</li>
+          <li>Defect severity scale</li>
+          <li>Fix rounds and re-review</li>
+          <li>Human approval for consequences</li>
+          <li>Reversibility</li>
+          <li>Environments and deploys</li>
+          <li>Secrets</li>
+          <li>Personal data</li>
+          <li>Shared machine safety</li>
+          <li>Faithful reporting</li>
+          <li>Commits and merges</li>
+          <li>What is enforced</li>
+        </ol>
+        <p class="note">A local, deterministic checklist: no model calls and no network. Nothing about your projects leaves the machine.</p>
+      </div>
+      <figure>
+        <img class="shot-sm" src="assets/conventions-add.jpg" width="1440" height="759" loading="lazy" alt="The Add to CLAUDE.md preview: the end of the existing file, then the Risk tiers section highlighted as added, with the target file path, a note that nothing is committed, and Cancel and Apply buttons.">
+        <figcaption>The preview before anything is written: the exact lines to append and the file they go to.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band-wash">
+  <div class="section wrap">
+    <div class="split">
+      <div class="label"><p class="num">04</p><h2>How it works</h2></div>
+      <div class="body">
+        <ol class="steps">
+          <li><span class="n" aria-hidden="true">1</span><h3>Install</h3><p>Add the marketplace and install from inside Claude Code. The dashboard ships prebuilt, so you don't need Node.</p></li>
+          <li><span class="n" aria-hidden="true">2</span><h3>Start a session</h3><p>A hook starts a small local server and opens the dashboard in your browser. The first start can take up to a minute while uv sets things up.</p></li>
+          <li><span class="n" aria-hidden="true">3</span><h3>Keep working</h3><p>New sessions join as tabs. The server stops by itself after 30 idle minutes.</p></li>
+        </ol>
+        <p class="flow">Claude Code → hooks → local server on 127.0.0.1:4317 → your browser</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="section wrap">
+  <div class="split">
+    <div class="label"><p class="num">05</p><h2>Privacy and safety</h2></div>
+    <div class="body">
+      <p class="intro">Your code and prompts stay on your machine. The plugin watches the session and never steers it.</p>
+      <table class="facts-table">
+        <tbody>
+          <tr><th scope="row">Local only</th><td>Binds to 127.0.0.1 and rejects requests with a foreign Host or Origin, which blocks DNS-rebinding attacks.</td></tr>
+          <tr><th scope="row">No decisions</th><td>Every hook gets an empty response, which Claude Code reads as "no decision". Hooks time out after 2 seconds.</td></tr>
+          <tr><th scope="row">Redaction first</th><td>Tokens and keys are masked in every payload before it is stored, shown or forwarded.</td></tr>
+          <tr><th scope="row">History stays on your computer</th><td>History and Reports run on the same computer as the dashboard, with no setup. History from several machines, on a hub you run yourself, is part of <a href="#plans">Pro</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="section wrap" aria-labelledby="plans-h">
+  <div class="split">
+    <div class="label"><p class="num">06</p><h2 id="plans-h">Free and Pro</h2></div>
+    <div class="body">
+      <p class="intro">Everything on one computer is free. Pro is for history across machines and the people who review it.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">$0 <span>no account needed</span></p>
+          <p class="plan-for">For one developer on one computer, in the browser, working right after install.</p>
+          <ul class="ticks">
+            <li>Live, View and the attention queue, with needs-you details</li>
+            <li>Context, cost and task efficiency for every agent</li>
+            <li>Conventions checks for every project</li>
+            <li>System monitor</li>
+            <li>Masking of API keys and tokens</li>
+            <li>History and Reports on this computer, no setup</li>
+            <li>No limits on sessions, projects or history length</li>
+            <li>macOS, Linux and Windows <span class="tag">Windows support is new</span></li>
+          </ul>
+          <a class="btn" href="#install">Install Free</a>
+        </article>
+        <article class="plan plan-pro">
+          <h3>Pro</h3>
+          <p class="price">Contact us <span>pricing on request</span></p>
+          <p class="plan-for">For several machines and the teammates who look at the work.</p>
+          <p class="inherit">Everything in Free, plus the following, and more:</p>
+          <ul class="ticks">
+            <li>History from several machines, on a hub you run yourself</li>
+            <li>Other people can view that history</li>
+            <li>Easy pairing of a new machine <span class="tag">planned</span></li>
+            <li>Desktop app for macOS and Windows <span class="tag">in development</span></li>
+            <li>Masking of names and email addresses <span class="tag">planned</span></li>
+            <li>Skills for AI governance and the software development lifecycle (SDLC) <span class="tag">planned</span></li>
+            <li>Sign-in with Microsoft Entra ID or Google for people viewing history <span class="tag">planned</span></li>
+          </ul>
+          <span class="btn btn-ghost btn-soon" aria-disabled="true">Contact us about Pro: details coming soon</span>
+        </article>
+      </div>
+      <p class="plans-note">Both editions are source-available under the Elastic License 2.0.</p>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="wrap" style="padding-bottom: 112px">
+  <div class="install">
+    <div>
+      <h2>Install</h2>
+      <p>Run these inside Claude Code, then start a new session. Requires <a href="https://docs.astral.sh/uv/">uv</a>, which also supplies Python if needed. Works on macOS, Linux and Windows (Windows support is new).</p>
+      <p class="fine">This installs the free edition, source-available under the Elastic License 2.0. Pro is coming soon.</p>
+    </div>
+    <div>
+<pre id="install-cmds">/plugin marketplace add papoveB01/cc-mission-control
+/plugin install cc-mission-control@papoveb01</pre>
+      <div class="install-actions">
+        <button class="btn" type="button" data-copy="install-cmds" aria-describedby="copy-status">Copy commands</button>
+        <span>Then open <code>http://127.0.0.1:4317/</code> if it doesn't open itself.</span>
+        <span id="copy-status" class="skip" role="status" aria-live="polite"></span>
+      </div>
+      <dl class="install-notes">
+        <div><dt>First start</dt><dd>Can take up to a minute while uv sets up the environment, and needs an internet connection.</dd></div>
+        <div><dt>No dashboard?</dt><dd>Wait a minute and start a new session. If it still doesn't appear, check <code>server.log</code> in <code>~/.claude/plugins/data/cc-mission-control-papoveb01/</code>.</dd></div>
+        <div><dt>Update</dt><dd>Run <code>/plugin marketplace update papoveb01</code>, then start a new session.</dd></div>
+        <div><dt>Uninstall</dt><dd>Run <code>/plugin uninstall cc-mission-control@papoveb01</code>. This also deletes the plugin's data folder, including your local history. To keep it, run <code>claude plugin uninstall cc-mission-control@papoveb01 --keep-data</code> in a terminal instead.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom: 112px" aria-labelledby="faq">
+  <div class="split">
+    <div class="label"><p class="num">07</p><h2 id="faq">Questions</h2></div>
+    <div class="body faq">
+      <details open><summary>Will it slow Claude Code down?</summary><p>No. Hooks post to the local server with a 2-second timeout and always get an empty response. Context usage is read from the transcript files afterwards, not from inside your session.</p></details>
+      <details><summary>Does Conventions change my files?</summary><p>Only when you press Apply after the preview. It appends the text you saw to the project's CLAUDE.md, keeps a backup, and lets you undo. It never commits.</p></details>
+      <details><summary>Does it work with background subagents?</summary><p>Yes. Each subagent gets its own row, linked to the call that started it, with its own context gauge and tool calls.</p></details>
+      <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table, always marked with ~. Use them as a guide, not as a bill.</p></details>
+      <details><summary>What stays free?</summary><p>Everything that runs on one computer: the live dashboard, Conventions, cost and efficiency, and your History and Reports, on that same computer. Pro adds history across several machines and sharing it with other people.</p></details>
+      <details><summary>Is it open source?</summary><p>It is free and source-available under the Elastic License 2.0. You can use it at no cost; the license does not allow offering it to others as a managed service.</p></details>
+      <details><summary>Is there a desktop app?</summary><p>A desktop app for macOS and Windows is in development as part of Pro. It will be announced on this page when it ships.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer wrap">
+    <div class="about">
+      <strong>CC Mission Control</strong>
+      <span>An independent plugin, not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</span>
+      <span>Screenshots show a demo with sample projects.</span>
+      <span>© 2026 CC Mission Control · Elastic License 2.0</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#install">Install</a>
+      <a href="#conventions">Conventions</a>
+      <a href="#plans">Free and Pro</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
