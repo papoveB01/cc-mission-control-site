@@ -1,4 +1,4 @@
-# CC Mission Control website
+# AI Mission Control website
 
 Source of https://ai-missioncontrol.com/, served by GitHub Pages from `main`.
 
