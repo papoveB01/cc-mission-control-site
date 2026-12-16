@@ -156,6 +156,9 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .tag { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 20px; color: var(--muted); white-space: nowrap; }
 .plan .btn { align-self: flex-start; }
 .plans-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
+.price + .price { margin-top: -10px; }
+.price-sub { margin-top: -10px; font-size: 15px; color: var(--muted); }
+.plan h3 .tag { vertical-align: middle; }
 
 /* Install */
 .install { border: 1px solid var(--ink); border-radius: 4px; background: var(--white); padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start; }

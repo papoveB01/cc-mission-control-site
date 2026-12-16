@@ -48,3 +48,11 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
       .then(function () { button.disabled = false; });
   });
 })();
+
+// Plan buttons: preselect the contact form's topic. Without JavaScript they just jump to the form.
+document.querySelectorAll("a[data-topic]").forEach(function (link) {
+  link.addEventListener("click", function () {
+    var select = document.querySelector('#contact-form select[name="topic"]');
+    if (select) select.value = link.getAttribute("data-topic");
+  });
+});

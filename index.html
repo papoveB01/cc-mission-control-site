@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Mission Control: a live dashboard for Claude Code agents</title>
-<meta name="description" content="A free plugin for Claude Code that shows every agent in your session: subagents, context usage, tool calls and estimated cost. Runs on 127.0.0.1 and only watches.">
+<title>AI Mission Control: a live dashboard for every AI coding agent</title>
+<meta name="description" content="A desktop app that shows what every AI coding agent on your machine is doing: Claude Code, Codex, Gemini CLI, opencode and Antigravity. Sessions, subagents, context, tool calls and estimated cost, live. Runs locally and only watches.">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ai-missioncontrol.com/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai-missioncontrol.com/">
 <meta property="og:title" content="AI Mission Control">
-<meta property="og:description" content="Know what every agent in your Claude Code session is doing. Subagents, context and tool calls, live on your machine.">
+<meta property="og:description" content="Know what every AI agent on your machine is doing. Claude Code, Codex, Gemini CLI, opencode and Antigravity, live in one desktop app.">
 <meta property="og:image" content="https://ai-missioncontrol.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,11 +36,11 @@
       <a href="#conventions">Conventions</a>
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
-      <a href="#plans">Free and Pro</a>
+      <a href="#plans">Plans</a>
       <a href="#faq">Questions</a>
     </div>
     <div class="nav-end">
-      <a class="btn" href="#install">Install</a>
+      <a class="btn" href="#get">Get the app</a>
     </div>
   </nav>
 </header>
@@ -48,12 +48,12 @@
 <main id="main">
 
 <section id="top" class="hero wrap">
-  <p class="kicker">A plugin for Claude Code · free, under the Elastic License 2.0</p>
-  <h1>Know what every agent in your session is doing.</h1>
+  <p class="kicker">A desktop app for macOS and Windows · works with Claude Code, Codex, Gemini CLI, opencode and Antigravity</p>
+  <h1>Know what every AI agent on your machine is doing.</h1>
   <div class="hero-row">
-    <p class="lede">AI Mission Control opens a live dashboard next to Claude Code. It shows the main thread and each subagent, how full each context window is, every tool call, and what the session costs. It runs on your machine and only watches.</p>
+    <p class="lede">AI Mission Control watches your AI coding tools, Claude Code, Codex, Gemini CLI, opencode and Antigravity, in one live dashboard. It shows every session and subagent, how full each context window is, every tool call, and what the work costs. It runs on your machine and only watches.</p>
     <div class="cta">
-      <a class="btn btn-lg" href="#install">Install the plugin</a>
+      <a class="btn btn-lg" href="#get">Get the app</a>
       <a class="link" href="#shows">See what it shows</a>
     </div>
   </div>
@@ -68,7 +68,7 @@
     <div><dt>Runs on</dt><dd>127.0.0.1 only</dd></div>
     <div><dt>Changes to your session</dt><dd>None. It only watches.</dd></div>
     <div><dt>Secrets</dt><dd>Redacted before storage</dd></div>
-    <div><dt>Setup</dt><dd>Two commands</dd></div>
+    <div><dt>Setup</dt><dd>One app, then Connect</dd></div>
   </dl>
 </section>
 
@@ -79,11 +79,11 @@
       <p class="intro">When several agents work at once, the terminal shows you one stream of text. The dashboard gives each agent its own row.</p>
       <div class="spec">
         <div class="spec-row"><h3>Every agent, one row each</h3><p>Status, current task, what it is doing right now, a context bar, call count, cost and time. Agents that need you sort to the top.</p></div>
-        <div class="spec-row"><h3>Context, per model</h3><p>Each gauge is scaled to that model's real window, 1M or 200K. A session past 70% moves to the front of the list, so you can compact it in time.</p></div>
+        <div class="spec-row"><h3>Context, per model</h3><p>Each gauge is scaled to the context window of the model that agent runs on. A session past 70% moves to the front of the list, so you can compact it in time.</p></div>
         <div class="spec-row"><h3>Every tool call</h3><p>Name, summary, status and duration, on a timeline that makes parallel work visible. Open any call to read its full input and output, with secrets already masked.</p></div>
-        <div class="spec-row"><h3>Cost, as an estimate</h3><p>Per agent, per session and per task, from token counts and a dated price table. On a Max plan it shows the API-equivalent value your plan covers.</p></div>
+        <div class="spec-row"><h3>Cost, as an estimate</h3><p>Per agent, per session and per task, from token counts and a dated price table for each provider. A model with no known price shows its tokens, never a guessed cost.</p></div>
         <div class="spec-row"><h3>Task efficiency</h3><p>Finished tasks are rated efficient, typical or wasteful against your own similar tasks, with the reasons: retries, repeated reads, tokens per action, cache reuse.</p></div>
-        <div class="spec-row"><h3>All your sessions</h3><p>Each Claude Code session on the machine is a tab, grouped by project, with combined totals and one activity feed in plain language.</p></div>
+        <div class="spec-row"><h3>Every tool, side by side</h3><p>Sessions from every connected AI tool are tabs, marked with the tool's and the model's icon and grouped by project, with combined totals and one activity feed in plain language.</p></div>
       </div>
     </div>
   </div>
@@ -103,7 +103,7 @@
   <div class="split">
     <div class="label"><p class="num">02</p><h2 id="stuck">When an agent is stuck</h2></div>
     <div class="body example">
-      <p>A subagent waiting on a permission prompt is easy to miss. The dashboard puts it at the top and tells you exactly what it is asking for, along with the rules Claude Code would accept and how broad each one is. It never answers for you.</p>
+      <p>An agent waiting on a permission prompt is easy to miss, in any tool. The dashboard puts it at the top and tells you which tool and agent is waiting and exactly what it is asking for. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. It never answers for you.</p>
       <div class="panel" role="group" aria-label="Example permission wait">
         <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
         <div class="panel-grid">
@@ -125,8 +125,8 @@
     <div class="split">
       <div class="label"><p class="num">03</p><h2>Conventions</h2></div>
       <div class="body">
-        <p class="big-lede">Your agents follow your CLAUDE.md. Conventions checks whether it tells them enough.</p>
-        <p class="sub-lede">For every project you work in, the Conventions page reads the CLAUDE.md files, skills and settings, and checks them against 19 rules of an agentic development process. Each project gets a score out of 100 and a list of what is covered and what is missing.</p>
+        <p class="big-lede">Your agents follow their instruction files. Conventions checks whether those tell them enough.</p>
+        <p class="sub-lede">Each AI tool reads its own instruction file: CLAUDE.md for Claude Code, AGENTS.md for Codex and opencode, GEMINI.md for Gemini CLI. For every project you work in, Conventions reads those files, with their skills and settings, and checks them against 19 rules of an agentic development process. Each project gets a score out of 100 and a list of what is covered and what is missing. Today it reads CLAUDE.md and AGENTS.md; GEMINI.md and a separate score for each tool are coming soon.</p>
       </div>
     </div>
     <figure class="conv-shot">
@@ -136,7 +136,7 @@
     <div class="four">
       <div><h3>Covered or missing</h3><p>Each rule says where your files already cover it. Hooks, deny rules and ask rules in your settings count too.</p></div>
       <div><h3>Suggested text</h3><p>A missing rule comes with text to adapt. Fill in the placeholders for your team; nothing is guessed for you.</p></div>
-      <div><h3>Add, then undo if you like</h3><p>Add to CLAUDE.md shows exactly what will be appended first, keeps a backup and offers Undo. Nothing is committed.</p></div>
+      <div><h3>Add, then undo if you like</h3><p>Adding a rule shows exactly what will be appended first, keeps a backup and offers Undo. Nothing is committed. Today rules are added to CLAUDE.md; adding to each tool's own file is coming soon.</p></div>
       <div><h3>Yours to tune</h3><p>Mark a rule Not applicable, or point <code>CCMC_CONVENTION_RUBRIC</code> at your own rubric to replace or extend the built-in one.</p></div>
     </div>
     <div class="rules-row">
@@ -179,11 +179,11 @@
       <div class="label"><p class="num">04</p><h2>How it works</h2></div>
       <div class="body">
         <ol class="steps">
-          <li><span class="n" aria-hidden="true">1</span><h3>Install</h3><p>Add the marketplace and install from inside Claude Code. The dashboard ships prebuilt, so you don't need Node.</p></li>
-          <li><span class="n" aria-hidden="true">2</span><h3>Start a session</h3><p>A hook starts a small local server and opens the dashboard in your browser. The first start can take up to a minute while uv sets things up.</p></li>
-          <li><span class="n" aria-hidden="true">3</span><h3>Keep working</h3><p>New sessions join as tabs. The server stops by itself after 30 idle minutes.</p></li>
+          <li><span class="n" aria-hidden="true">1</span><h3>Install the app</h3><p>One app for macOS or Windows. Nothing else to install: no Node, no Python, no terminal commands.</p></li>
+          <li><span class="n" aria-hidden="true">2</span><h3>Connect your tools</h3><p>On first start the app finds the AI tools on your machine and lists what connecting each one changes. Nothing is written until you click Connect, and a backup is kept.</p></li>
+          <li><span class="n" aria-hidden="true">3</span><h3>Keep working</h3><p>Sessions from every tool appear as they start. Closing the window keeps recording from the menu bar or the tray.</p></li>
         </ol>
-        <p class="flow">Claude Code → hooks → local server on 127.0.0.1:4317 → your browser</p>
+        <p class="flow">Your AI tools → hooks and telemetry → local recorder on 127.0.0.1:4317 → the app</p>
       </div>
     </div>
   </div>
@@ -193,13 +193,13 @@
   <div class="split">
     <div class="label"><p class="num">05</p><h2>Privacy and safety</h2></div>
     <div class="body">
-      <p class="intro">Your code and prompts stay on your machine. The plugin watches the session and never steers it.</p>
+      <p class="intro">Your code and prompts stay on your machine. The app watches your sessions and never steers them.</p>
       <table class="facts-table">
         <tbody>
           <tr><th scope="row">Local only</th><td>Binds to 127.0.0.1 and rejects requests with a foreign Host or Origin, which blocks DNS-rebinding attacks.</td></tr>
-          <tr><th scope="row">No decisions</th><td>Every hook gets an empty response, which Claude Code reads as "no decision". Hooks time out after 2 seconds.</td></tr>
+          <tr><th scope="row">No decisions</th><td>Every hook gets an empty response, which the tools read as "no decision". Hooks time out after 2 seconds.</td></tr>
           <tr><th scope="row">Redaction first</th><td>Tokens and keys are masked in every payload before it is stored, shown or forwarded.</td></tr>
-          <tr><th scope="row">History stays on your computer</th><td>History and Reports run on the same computer as the dashboard, with no setup. History from several machines, on a hub you run yourself, is part of <a href="#plans">Pro</a>.</td></tr>
+          <tr><th scope="row">History stays on your computer</th><td>History and Reports run on the same computer as the dashboard, with no setup. History from several machines, on a hub you run yourself, is part of <a href="#plans">Team</a>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -208,69 +208,94 @@
 
 <section id="plans" class="section wrap" aria-labelledby="plans-h">
   <div class="split">
-    <div class="label"><p class="num">06</p><h2 id="plans-h">Free and Pro</h2></div>
+    <div class="label"><p class="num">06</p><h2 id="plans-h">Plans</h2></div>
     <div class="body">
-      <p class="intro">Everything on one computer is free. Pro is for history across machines and the people who review it.</p>
+      <p class="intro">Every plan is the same desktop app. Free watches every AI tool, two live sessions at a time; the paid plans unlock the rest.</p>
       <div class="plans">
         <article class="plan">
           <h3>Free</h3>
           <p class="price">$0 <span>no account needed</span></p>
-          <p class="plan-for">For one developer on one computer, in the browser, working right after install.</p>
+          <p class="plan-for">For one developer trying it out.</p>
           <ul class="ticks">
-            <li>Live, View and the attention queue, with needs-you details</li>
-            <li>Context, cost and task efficiency for every agent</li>
-            <li>Conventions checks for every project</li>
-            <li>System monitor</li>
-            <li>Masking of API keys and tokens</li>
+            <li>Claude Code, Codex, Gemini CLI, opencode and Antigravity</li>
+            <li>Two live sessions watched at a time</li>
+            <li>Live, View and the needs-you queue, with fix steps</li>
+            <li>Context, token and cost estimates for every agent</li>
+            <li>MCP servers used, live</li>
             <li>History and Reports on this computer, no setup</li>
-            <li>No limits on sessions, projects or history length</li>
-            <li>macOS, Linux and Windows <span class="tag">Windows support is new</span></li>
+            <li>Alerts for disk, memory, CPU and swap</li>
+            <li>Masking of API keys and tokens</li>
           </ul>
-          <a class="btn" href="#install">Install Free</a>
+          <a class="btn" href="#get">Get the app</a>
         </article>
         <article class="plan plan-pro">
           <h3>Pro</h3>
-          <p class="price">Contact us <span>pricing on request</span></p>
-          <p class="plan-for">For several machines and the teammates who look at the work.</p>
-          <p class="inherit">Everything in Free, plus the following, and more:</p>
+          <p class="price">$49 <span>a month</span></p>
+          <p class="price-sub">or $490 a year</p>
+          <p class="plan-for">For one person, on up to 3 devices.</p>
+          <p class="inherit">Everything in Free, plus:</p>
           <ul class="ticks">
-            <li>History from several machines, on a hub you run yourself</li>
-            <li>Other people can view that history</li>
-            <li>Deploy in your own environment</li>
-            <li>Easy pairing of a new machine</li>
-            <li>Desktop app for macOS and Windows</li>
-            <li>Sensitive information is redacted and stays on your machine</li>
-            <li>Skills for AI governance and the software development lifecycle (SDLC)</li>
-            <li>Sign-in with Microsoft Entra ID or Google for people viewing history</li>
+            <li>Every live session watched, no limit</li>
+            <li>Drift risk and context actions</li>
+            <li>Task efficiency, live and in Reports</li>
+            <li>Conventions checks for your agents' instruction files</li>
+            <li>System monitor charts and process tables</li>
+            <li>CSV export and tool and MCP server filters in Reports</li>
+            <li>Personal information in prompts and output redacted on your machine</li>
           </ul>
-          <a class="btn btn-ghost" href="#contact">Contact us about Pro</a>
+          <a class="btn" href="#contact" data-topic="Pro">Tell me when Pro launches</a>
+        </article>
+        <article class="plan">
+          <h3>Team</h3>
+          <p class="price">$199 <span>a month, up to 10 machines</span></p>
+          <p class="price">$499 <span>a month, up to 50 machines</span></p>
+          <p class="price-sub">or $1,990 and $4,990 a year</p>
+          <p class="plan-for">For a team: one flat price for all of its machines.</p>
+          <p class="inherit">Everything in Pro, plus:</p>
+          <ul class="ticks">
+            <li>History from every machine, on a hub you run yourself</li>
+            <li>Pairing a new machine in a few steps</li>
+            <li>Teammates can view the history and team Reports</li>
+            <li>MCP servers and tools used across the team</li>
+            <li>Approval speed: how long agents wait for people</li>
+            <li>Sign-in with Microsoft Entra ID or Google for people viewing history <span class="tag">planned</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-topic="Team">Tell me when Team launches</a>
+        </article>
+        <article class="plan">
+          <h3>Enterprise</h3>
+          <p class="price">Contact sales</p>
+          <p class="price-sub">More than 50 machines, or custom terms</p>
+          <p class="plan-for">For organisations that need governance, retention and support.</p>
+          <p class="inherit">Everything in Team, plus:</p>
+          <ul class="ticks">
+            <li>Skills for AI governance and the software development lifecycle (SDLC) <span class="tag">planned</span></li>
+            <li>Long retention and audit export <span class="tag">planned</span></li>
+            <li>Help with deployment, and support</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-topic="Enterprise">Contact sales</a>
         </article>
       </div>
-      <p class="plans-note">Both editions are free to use under the Elastic License 2.0.</p>
+      <p class="plans-note">Prices in US dollars. Yearly plans cost ten months. When a paid plan ends, your data stays readable and nothing is deleted.</p>
     </div>
   </div>
 </section>
 
-<section id="install" class="wrap" style="padding-bottom: 112px">
+<section id="get" class="wrap" style="padding-bottom: 112px">
   <div class="install">
     <div>
-      <h2>Install</h2>
-      <p>Run these inside Claude Code, then start a new session. Requires <a href="https://docs.astral.sh/uv/">uv</a>, which also supplies Python if needed. Works on macOS, Linux and Windows (Windows support is new).</p>
-      <p class="fine">This installs the free edition, free under the Elastic License 2.0. Pro is coming soon.</p>
+      <h2>Get the app</h2>
+      <p>AI Mission Control for macOS and Windows is launching soon. Leave your email and we'll tell you when the download is ready.</p>
+      <p class="fine">The app connects Claude Code, Codex, Gemini CLI, opencode and Antigravity on its first start. Other tools can send events through OpenTelemetry or a simple JSON format.</p>
     </div>
     <div>
-<pre id="install-cmds">/plugin marketplace add papoveB01/cc-mission-control
-/plugin install cc-mission-control@papoveb01</pre>
       <div class="install-actions">
-        <button class="btn" type="button" data-copy="install-cmds" aria-describedby="copy-status">Copy commands</button>
-        <span>Then open <code>http://127.0.0.1:4317/</code> if it doesn't open itself.</span>
-        <span id="copy-status" class="skip" role="status" aria-live="polite"></span>
+        <a class="btn btn-lg" href="#contact" data-topic="The desktop app">Tell me when it's ready</a>
       </div>
       <dl class="install-notes">
-        <div><dt>First start</dt><dd>Can take up to a minute while uv sets up the environment, and needs an internet connection.</dd></div>
-        <div><dt>No dashboard?</dt><dd>Wait a minute and start a new session. If it still doesn't appear, check <code>server.log</code> in <code>~/.claude/plugins/data/cc-mission-control-papoveb01/</code>.</dd></div>
-        <div><dt>Update</dt><dd>Run <code>/plugin marketplace update papoveb01</code>, then start a new session.</dd></div>
-        <div><dt>Uninstall</dt><dd>Run <code>/plugin uninstall cc-mission-control@papoveb01</code>. This also deletes the plugin's data folder, including your local history. To keep it, run <code>claude plugin uninstall cc-mission-control@papoveb01 --keep-data</code> in a terminal instead.</dd></div>
+        <div><dt>Runs on</dt><dd>macOS and Windows, as an app with its own window and a menu bar or tray icon.</dd></div>
+        <div><dt>Connecting</dt><dd>Each tool is connected through its own hooks or telemetry settings. The app shows what it changes, keeps a backup, and can disconnect any tool again.</dd></div>
+        <div><dt>Free to start</dt><dd>Free watches every AI tool, two live sessions at a time. No account needed.</dd></div>
       </dl>
     </div>
   </div>
@@ -280,13 +305,13 @@
   <div class="split">
     <div class="label"><p class="num">07</p><h2 id="faq">Questions</h2></div>
     <div class="body faq">
-      <details open><summary>Will it slow Claude Code down?</summary><p>No. Hooks post to the local server with a 2-second timeout and always get an empty response. Context usage is read from the transcript files afterwards, not from inside your session.</p></details>
-      <details><summary>Does Conventions change my files?</summary><p>Only when you press Apply after the preview. It appends the text you saw to the project's CLAUDE.md, keeps a backup, and lets you undo. It never commits.</p></details>
+      <details open><summary>Will it slow my AI tools down?</summary><p>No. Hooks post to the local recorder with a 2-second timeout and always get an empty response. Token usage is read from each tool's own transcripts and telemetry afterwards, not from inside your session.</p></details>
+      <details><summary>Does Conventions change my files?</summary><p>Only when you press Apply after the preview. It appends the text you saw to the project's CLAUDE.md, keeps a backup, and lets you undo. It never commits. Adding to each tool's own file, such as AGENTS.md or GEMINI.md, is coming soon.</p></details>
       <details><summary>Does it work with background subagents?</summary><p>Yes. Each subagent gets its own row, linked to the call that started it, with its own context gauge and tool calls.</p></details>
-      <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table, always marked with ~. Use them as a guide, not as a bill.</p></details>
-      <details><summary>What stays free?</summary><p>Everything that runs on one computer: the live dashboard, Conventions, cost and efficiency, and your History and Reports, on that same computer. Pro adds history across several machines and sharing it with other people.</p></details>
-      <details><summary>Is it open source?</summary><p>It is free, under the Elastic License 2.0, which is not an open-source license. You can use it at no cost; the license does not allow offering it to others as a managed service.</p></details>
-      <details><summary>Is there a desktop app?</summary><p>Yes. A desktop app for macOS and Windows is part of Pro.</p></details>
+      <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table for each provider, always marked with ~. A model with no known price shows tokens only. Use them as a guide, not as a bill.</p></details>
+      <details><summary>What is free, and what do the plans add?</summary><p>Free watches every AI tool, two live sessions at a time, with the live dashboard, needs-you queue, cost estimates and local History. Pro removes the session limit and adds drift, efficiency, Conventions, the system monitor and redaction. Team adds history across a team's machines; Enterprise adds governance, retention and custom terms.</p></details>
+      <details><summary>Which AI tools does it work with?</summary><p>Claude Code, Codex CLI, Gemini CLI, opencode and Antigravity, connected from the app's first start. Other tools can send their sessions through OpenTelemetry or a simple JSON events format.</p></details>
+      <details><summary>When can I get the app?</summary><p>It is launching soon for macOS and Windows. Use the form below to hear when the download is ready.</p></details>
     </div>
   </div>
 </section>
@@ -295,7 +320,7 @@
   <div class="split">
     <div class="label"><p class="num">08</p><h2 id="contact-h">Contact</h2></div>
     <div class="body">
-      <p class="intro">Questions about Pro, a team setup, or something else? Send a note and we'll reply by email.</p>
+      <p class="intro">Questions about a plan, a team setup, or something else? Send a note and we'll reply by email.</p>
       <!-- Delivery: Web3Forms forwards submissions by email. The access key is public by design; it only identifies the inbox. Without JavaScript the form posts directly. -->
       <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <div class="field-row">
@@ -305,9 +330,10 @@
         <label class="field"><span>Company <em>optional</em></span><input type="text" name="company" autocomplete="organization" maxlength="160"></label>
         <label class="field"><span>Topic</span>
           <select name="topic">
+            <option>The desktop app</option>
             <option>Pro</option>
-            <option>Team setup</option>
-            <option>Question about the free plugin</option>
+            <option>Team</option>
+            <option>Enterprise</option>
             <option>Something else</option>
           </select>
         </label>
@@ -333,14 +359,14 @@
   <div class="footer wrap">
     <div class="about">
       <strong>AI Mission Control</strong>
-      <span>An independent plugin, not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</span>
+      <span>An independent product, not affiliated with or endorsed by Anthropic, OpenAI, Google or the makers of the other tools it works with. Product names are trademarks of their owners.</span>
       <span>Screenshots show a demo with sample projects.</span>
-      <span>© 2026 AI Mission Control · Elastic License 2.0</span>
+      <span>© 2026 AI Mission Control</span>
     </div>
     <nav aria-label="Footer">
-      <a href="#install">Install</a>
+      <a href="#get">Get the app</a>
       <a href="#conventions">Conventions</a>
-      <a href="#plans">Free and Pro</a>
+      <a href="#plans">Plans</a>
       <a href="#privacy">Privacy</a>
       <a href="#contact">Contact</a>
     </nav>
