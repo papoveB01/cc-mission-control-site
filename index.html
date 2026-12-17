@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Mission Control: a live dashboard for every AI coding agent</title>
-<meta name="description" content="A desktop app that shows what every AI coding agent on your machine is doing: Claude Code, Codex, Gemini CLI, opencode and Antigravity. Sessions, subagents, context, tool calls and estimated cost, live. Runs locally and only watches.">
+<meta name="description" content="A desktop app that shows what every AI coding agent on your machine is doing: Claude Code, Codex, Gemini CLI, opencode and Antigravity. Sessions, subagents, context, tool calls and estimated cost, live. Runs locally and never answers prompts or acts inside a session.">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ai-missioncontrol.com/">
@@ -51,7 +51,7 @@
   <p class="kicker">A desktop app for macOS and Windows · works with Claude Code, Codex, Gemini CLI, opencode and Antigravity</p>
   <h1>Know what every AI agent on your machine is doing.</h1>
   <div class="hero-row">
-    <p class="lede">AI Mission Control watches your AI coding tools, Claude Code, Codex, Gemini CLI, opencode and Antigravity, in one live dashboard. It shows every session and subagent, how full each context window is, every tool call, and what the work costs. It runs on your machine and only watches.</p>
+    <p class="lede">AI Mission Control watches your AI coding tools, Claude Code, Codex, Gemini CLI, opencode and Antigravity, in one live dashboard. It shows every session and subagent, how full each context window is, every tool call, and what the work costs. It runs on your machine, never answers prompts or acts inside a session, and writes files only when you click Connect or Apply, with a backup.</p>
     <div class="cta">
       <a class="btn btn-lg" href="#get">Get the app</a>
       <a class="link" href="#shows">See what it shows</a>
@@ -66,8 +66,8 @@
   </figure>
   <dl class="facts">
     <div><dt>Runs on</dt><dd>127.0.0.1 only</dd></div>
-    <div><dt>Changes to your session</dt><dd>None. It only watches.</dd></div>
-    <div><dt>Secrets</dt><dd>Redacted before storage</dd></div>
+    <div><dt>Changes to your session</dt><dd>None. It never answers prompts or acts inside a session.</dd></div>
+    <div><dt>Secrets</dt><dd>Known token and key formats masked before storage</dd></div>
     <div><dt>Setup</dt><dd>One app, then Connect</dd></div>
   </dl>
 </section>
@@ -80,7 +80,7 @@
       <div class="spec">
         <div class="spec-row"><h3>Every agent, one row each</h3><p>Status, current task, what it is doing right now, a context bar, call count, cost and time. Agents that need you sort to the top.</p></div>
         <div class="spec-row"><h3>Context, per model</h3><p>Each gauge is scaled to the context window of the model that agent runs on. A session past 70% moves to the front of the list, so you can compact it in time.</p></div>
-        <div class="spec-row"><h3>Every tool call</h3><p>Name, summary, status and duration, on a timeline that makes parallel work visible. Open any call to read its full input and output, with secrets already masked.</p></div>
+        <div class="spec-row"><h3>Every tool call</h3><p>Name, summary, status and duration, on a timeline that makes parallel work visible. Open any call to read its full input and output, with known token and key formats already masked.</p></div>
         <div class="spec-row"><h3>Cost, as an estimate</h3><p>Per agent, per session and per task, from token counts and a dated price table for each provider. A model with no known price shows its tokens, never a guessed cost.</p></div>
         <div class="spec-row"><h3>Task efficiency</h3><p>Finished tasks are rated efficient, typical or wasteful against your own similar tasks, with the reasons: retries, repeated reads, tokens per action, cache reuse.</p></div>
         <div class="spec-row"><h3>Every tool, side by side</h3><p>Sessions from every connected AI tool are tabs, marked with the tool's and the model's icon and grouped by project, with combined totals and one activity feed in plain language.</p></div>
@@ -193,13 +193,14 @@
   <div class="split">
     <div class="label"><p class="num">05</p><h2>Privacy and safety</h2></div>
     <div class="body">
-      <p class="intro">Your code and prompts stay on your machine. The app watches your sessions and never steers them.</p>
+      <p class="intro">Your code and prompts stay on your machine and your own hub (Team). The app never answers prompts or acts inside a session. It writes files only when you click Connect or Apply, with a backup.</p>
       <table class="facts-table">
         <tbody>
           <tr><th scope="row">Local only</th><td>Binds to 127.0.0.1 and rejects requests with a foreign Host or Origin, which blocks DNS-rebinding attacks.</td></tr>
-          <tr><th scope="row">No decisions</th><td>Every hook gets an empty response, which the tools read as "no decision". Hooks time out after 2 seconds.</td></tr>
-          <tr><th scope="row">Redaction first</th><td>Tokens and keys are masked in every payload before it is stored, shown or forwarded.</td></tr>
+          <tr><th scope="row">No decisions</th><td>Every hook gets an empty response, which the tools read as "no decision".</td></tr>
+          <tr><th scope="row">Redaction first</th><td>Known token and key formats are masked before anything is stored, shown or forwarded.</td></tr>
           <tr><th scope="row">History stays on your computer</th><td>History and Reports run on the same computer as the dashboard, with no setup. History from several machines, on a hub you run yourself, is part of <a href="#plans">Team</a>.</td></tr>
+          <tr><th scope="row">Licence checks</th><td>A pasted key is checked on your machine and sends nothing. Sign-in activation and renewal send only a one-time code or the key's id, this device's public key, the operating system name and the app version, never prompts, code, file paths, your hostname or username.</td></tr>
         </tbody>
       </table>
     </div>
@@ -241,7 +242,7 @@
             <li>Conventions checks for your agents' instruction files</li>
             <li>System monitor charts and process tables</li>
             <li>CSV export and tool and MCP server filters in Reports</li>
-            <li>Personal information in prompts and output redacted on your machine</li>
+            <li>People's names, organisations and places in prompts and output masked on your machine (it can miss some), and terms you add</li>
           </ul>
           <a class="btn" href="#contact" data-topic="Pro">Tell me when Pro launches</a>
         </article>
@@ -305,7 +306,7 @@
   <div class="split">
     <div class="label"><p class="num">07</p><h2 id="faq">Questions</h2></div>
     <div class="body faq">
-      <details open><summary>Will it slow my AI tools down?</summary><p>No. Hooks post to the local recorder with a 2-second timeout and always get an empty response. Token usage is read from each tool's own transcripts and telemetry afterwards, not from inside your session.</p></details>
+      <details open><summary>Will it slow my AI tools down?</summary><p>No. Hooks post to the local recorder and always get an empty response. Token usage is read from each tool's own transcripts and telemetry afterwards, not from inside your session.</p></details>
       <details><summary>Does Conventions change my files?</summary><p>Only when you press Apply after the preview. It appends the text you saw to the project's CLAUDE.md, keeps a backup, and lets you undo. It never commits. Adding to each tool's own file, such as AGENTS.md or GEMINI.md, is coming soon.</p></details>
       <details><summary>Does it work with background subagents?</summary><p>Yes. Each subagent gets its own row, linked to the call that started it, with its own context gauge and tool calls.</p></details>
       <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table for each provider, always marked with ~. A model with no known price shows tokens only. Use them as a guide, not as a bill.</p></details>
@@ -347,7 +348,7 @@
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="fine">Your message is forwarded to us by email through Web3Forms. We use it only to reply to you.</p>
+        <p class="fine">Your message is forwarded to us by email through Web3Forms. We use it only to reply to you and, if you ask, to tell you when the app is ready.</p>
       </form>
     </div>
   </div>
