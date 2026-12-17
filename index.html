@@ -87,7 +87,7 @@
   <div class="split">
     <div class="label"><p class="num">01</p><h2>Five tools, side by side</h2></div>
     <div class="body">
-      <p class="intro">Claude Code, Codex, Gemini CLI, opencode and Antigravity each report in their own terminal, in their own way. The dashboard puts every session from all five in one place, so you can compare them while they run. Cursor and GitHub Copilot are coming soon.</p>
+      <p class="intro">Claude Code, Codex, Gemini CLI, opencode and Antigravity each report in their own terminal, in their own way. The dashboard puts every session from all five in one place, so you can compare them while they run. Cursor and GitHub Copilot are coming soon: <a href="#contact" data-topic="Tell me when Cursor support lands">tell me when Cursor lands</a> or <a href="#contact" data-topic="Tell me when GitHub Copilot support lands">when Copilot lands</a>.</p>
       <div class="spec">
         <div class="spec-row"><h3>One view for all five</h3><p>Sessions from each connected tool are tabs, marked with the tool's and the model's icon and grouped by project, with combined totals and one activity feed in plain language.</p></div>
         <div class="spec-row"><h3>Every agent, one row each</h3><p>Status, current task, what it is doing right now, a context bar, call count, cost and time. Agents that need you sort to the top.</p></div>
@@ -359,10 +359,12 @@
             <option>Pro</option>
             <option>Team</option>
             <option>Enterprise</option>
+            <option>Tell me when Cursor support lands</option>
+            <option>Tell me when GitHub Copilot support lands</option>
             <option>Something else</option>
           </select>
         </label>
-        <label class="field"><span>Message</span><textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+        <label class="field"><span>Message <em class="msg-optional" hidden>optional</em></span><textarea name="message" rows="5" required maxlength="4000"></textarea></label>
         <input type="hidden" name="access_key" value="03e41ecd-2f67-4105-9ac2-33ed53d7d860">
         <input type="hidden" name="subject" value="AI Mission Control: new contact message">
         <input type="hidden" name="from_name" value="AI Mission Control website">
@@ -372,7 +374,7 @@
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="fine">Your message is forwarded to us by email through Web3Forms. We use it only to reply to you and, if you ask, to tell you when the app is ready.</p>
+        <p class="fine">Your message is forwarded to us by email through Web3Forms. We use it only to reply to you and, if you ask, to tell you when the app is ready or when the tool you picked is supported.</p>
       </form>
     </div>
   </div>

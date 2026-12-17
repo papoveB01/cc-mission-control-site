@@ -50,9 +50,22 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
 })();
 
 // Plan buttons: preselect the contact form's topic. Without JavaScript they just jump to the form.
-document.querySelectorAll("a[data-topic]").forEach(function (link) {
-  link.addEventListener("click", function () {
-    var select = document.querySelector('#contact-form select[name="topic"]');
-    if (select) select.value = link.getAttribute("data-topic");
+// The "Tell me when … support lands" topics are a sign-up, so their message is optional.
+(function () {
+  var select = document.querySelector('#contact-form select[name="topic"]');
+  if (!select) return;
+  var message = document.querySelector('#contact-form textarea[name="message"]');
+  var optional = document.querySelector("#contact-form .msg-optional");
+  function sync() {
+    var signup = /^Tell me when .* support lands$/.test(select.value);
+    message.required = !signup;
+    optional.hidden = !signup;
+  }
+  select.addEventListener("change", sync);
+  document.querySelectorAll("a[data-topic]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      select.value = link.getAttribute("data-topic");
+      sync();
+    });
   });
-});
+})();
