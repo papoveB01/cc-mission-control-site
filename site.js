@@ -50,8 +50,9 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
 })();
 
 // Plan buttons: preselect the contact form's topic. Without JavaScript they just jump to the form.
-// "Tell me when …" topics are a one-time notice list (Security WL-6): only email and topic are needed,
-// so name and company are hidden and disabled (not sent) and the message is optional.
+// "Tell me when …" topics are a one-time notice list (Security WL-6), and "Remove me from a list" is handled
+// the same way: only email and topic are needed, so name and company are hidden and disabled (not sent) and
+// the message is optional. Name is required in JS for every other topic; the HTML leaves it optional (S-2).
 (function () {
   var select = document.querySelector('#contact-form select[name="topic"]');
   if (!select) return;
@@ -59,7 +60,7 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
   var optional = document.querySelector("#contact-form .msg-optional");
   var who = document.querySelectorAll("#contact-form .who");
   function sync() {
-    var signup = /^Tell me when /.test(select.value);
+    var signup = /^(Tell me when |Remove me from a list$)/.test(select.value);
     message.required = !signup;
     optional.hidden = !signup;
     Array.prototype.forEach.call(who, function (label) {
