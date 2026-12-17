@@ -25,7 +25,7 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
     if (form.elements.botcheck.checked) return;
     var data = {};
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (el.name && el.name !== "redirect" && el.name !== "botcheck") data[el.name] = el.value;
+      if (el.name && !el.disabled && el.name !== "redirect" && el.name !== "botcheck") data[el.name] = el.value;
     });
     button.disabled = true;
     status.className = "form-status";
@@ -50,17 +50,26 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
 })();
 
 // Plan buttons: preselect the contact form's topic. Without JavaScript they just jump to the form.
-// The "Tell me when … support lands" topics are a sign-up, so their message is optional.
+// "Tell me when …" topics are a one-time notice list (Security WL-6): only email and topic are needed,
+// so name and company are hidden and disabled (not sent) and the message is optional.
 (function () {
   var select = document.querySelector('#contact-form select[name="topic"]');
   if (!select) return;
   var message = document.querySelector('#contact-form textarea[name="message"]');
   var optional = document.querySelector("#contact-form .msg-optional");
+  var who = document.querySelectorAll("#contact-form .who");
   function sync() {
-    var signup = /^Tell me when .* support lands$/.test(select.value);
+    var signup = /^Tell me when /.test(select.value);
     message.required = !signup;
     optional.hidden = !signup;
+    Array.prototype.forEach.call(who, function (label) {
+      label.hidden = signup;
+      var input = label.querySelector("input");
+      input.disabled = signup;
+      if (input.name === "name") input.required = !signup;
+    });
   }
+  sync();
   select.addEventListener("change", sync);
   document.querySelectorAll("a[data-topic]").forEach(function (link) {
     link.addEventListener("click", function () {

@@ -169,6 +169,11 @@ figure.wide { margin-top: 56px; }
 .plan .btn { align-self: flex-start; }
 .plan-soon { background: transparent; border-top-color: var(--line-strong, var(--line)); }
 .plan-soon .soon-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+[hidden] { display: none !important; }
+.prose h3 { font-size: 20px; font-weight: 600; margin: 36px 0 10px; }
+.prose p, .prose li { color: var(--ink-2); }
+.prose ul { margin: 12px 0 0 20px; display: grid; gap: 8px; }
+.prose .fine { margin-top: 36px; font-size: 14px; color: var(--muted); }
 .plans-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
 .price + .price { margin-top: -10px; }
 .price-sub { margin-top: -10px; font-size: 15px; color: var(--muted); }

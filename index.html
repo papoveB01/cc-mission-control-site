@@ -303,7 +303,7 @@
     </div>
     <div>
       <div class="install-actions">
-        <a class="btn btn-lg" href="#contact" data-topic="The desktop app">Tell me when it's ready</a>
+        <a class="btn btn-lg" href="#contact" data-topic="Tell me when the Mac download is ready">Tell me when it's ready</a>
       </div>
       <dl class="install-notes">
         <div><dt>Runs on</dt><dd>macOS, as an app with its own window and a menu bar icon. Windows is coming soon.</dd></div>
@@ -337,18 +337,20 @@
       <!-- Delivery: Web3Forms forwards submissions by email. The access key is public by design; it only identifies the inbox. Without JavaScript the form posts directly. -->
       <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <div class="field-row">
-          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+          <label class="field who"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="120"></label>
           <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
         </div>
-        <label class="field"><span>Company <em>optional</em></span><input type="text" name="company" autocomplete="organization" maxlength="160"></label>
+        <label class="field who"><span>Company <em>optional</em></span><input type="text" name="company" autocomplete="organization" maxlength="160"></label>
         <label class="field"><span>Topic</span>
           <select name="topic">
             <option>The desktop app</option>
+            <option>Tell me when the Mac download is ready</option>
             <option>Pro</option>
             <option>Team</option>
             <option>Enterprise</option>
             <option>Tell me when Cursor support lands</option>
             <option>Tell me when GitHub Copilot support lands</option>
+            <option>Remove me from a list</option>
             <option>Something else</option>
           </select>
         </label>
@@ -362,7 +364,7 @@
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="fine">Your message is forwarded to us by email through Web3Forms. We use it only to reply to you and, if you ask, to tell you when the app is ready or when the tool you picked is supported.</p>
+        <p class="fine">The form passes your message to our inbox through Web3Forms. We use it only to reply to you. For a "Tell me when…" topic, we send only your email address and the topic, email you once when it's ready, then delete your address within 30 days; if it doesn't ship, within 12 months. <a href="privacy.html">How to be removed sooner</a>.</p>
       </form>
     </div>
   </div>
@@ -383,6 +385,7 @@
       <a href="#conventions">Conventions</a>
       <a href="#plans">Plans</a>
       <a href="#privacy">Privacy</a>
+      <a href="privacy.html">Website privacy</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
