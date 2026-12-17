@@ -167,6 +167,8 @@ figure.wide { margin-top: 56px; }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 12px; height: 7px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
 .tag { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 20px; color: var(--muted); white-space: nowrap; }
 .plan .btn { align-self: flex-start; }
+.plan-soon { background: transparent; border-top-color: var(--line-strong, var(--line)); }
+.plan-soon .soon-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
 .plans-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
 .price + .price { margin-top: -10px; }
 .price-sub { margin-top: -10px; font-size: 15px; color: var(--muted); }

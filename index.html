@@ -216,7 +216,7 @@
           <tr><th scope="row">Local only</th><td>Binds to 127.0.0.1 and rejects requests with a foreign Host or Origin, which blocks DNS-rebinding attacks.</td></tr>
           <tr><th scope="row">No decisions</th><td>Every hook gets an empty response, which the tools read as "no decision".</td></tr>
           <tr><th scope="row">Redaction first</th><td>Known token and key formats are masked before anything is stored, shown or forwarded.</td></tr>
-          <tr><th scope="row">History stays on your computer</th><td>History and Reports run on the same computer as the dashboard, with no setup. History from several machines, on a hub you run yourself, is part of <a href="#plans">Team</a>.</td></tr>
+          <tr><th scope="row">History stays on your computer</th><td>History and Reports run on the same computer as the dashboard, with no setup. History from several machines, on a hub you run yourself, will be part of <a href="#plans">Team</a>, which is coming.</td></tr>
           <tr><th scope="row">Licence checks</th><td>A pasted key is checked on your machine and sends nothing. Sign-in activation and renewal send only a one-time code or the key's id, this device's public key, the operating system name and the app version, never prompts, code, file paths, your hostname or username.</td></tr>
         </tbody>
       </table>
@@ -244,7 +244,7 @@
   <div class="split">
     <div class="label"><p class="num">07</p><h2 id="plans-h">Plans</h2></div>
     <div class="body">
-      <p class="intro">Every plan is the same desktop app. Free watches all five tools, two live sessions at a time; the paid plans unlock the rest.</p>
+      <p class="intro">Every plan is the same desktop app. Free watches all five tools, two live sessions at a time; Pro removes the limit and adds the rest. Team and Enterprise are coming.</p>
       <div class="plans">
         <article class="plan">
           <h3>Free</h3>
@@ -264,8 +264,8 @@
         </article>
         <article class="plan plan-pro">
           <h3>Pro</h3>
-          <p class="price">$49 <span>a month</span></p>
-          <p class="price-sub">or $490 a year</p>
+          <p class="price">$19.99 <span>a month</span></p>
+          <p class="price-sub">or $199.90 a year</p>
           <p class="plan-for">For one person, on up to 3 devices.</p>
           <p class="inherit">Everything in Free, plus:</p>
           <ul class="ticks">
@@ -279,35 +279,14 @@
           </ul>
           <a class="btn" href="#contact" data-topic="Pro">Tell me when Pro launches</a>
         </article>
-        <article class="plan">
-          <h3>Team</h3>
-          <p class="price">$199 <span>a month, up to 10 machines</span></p>
-          <p class="price">$499 <span>a month, up to 50 machines</span></p>
-          <p class="price-sub">or $1,990 and $4,990 a year</p>
-          <p class="plan-for">For a team: one flat price for all of its machines.</p>
-          <p class="inherit">Everything in Pro, plus:</p>
-          <ul class="ticks">
-            <li>History from every machine, on a hub you run yourself</li>
-            <li>Pairing a new machine in a few steps</li>
-            <li>Teammates can view the history and team Reports</li>
-            <li>MCP servers and tools used across the team</li>
-            <li>Approval speed: how long agents wait for people</li>
-            <li>Sign-in with Microsoft Entra ID or Google for people viewing history <span class="tag">planned</span></li>
-          </ul>
-          <a class="btn btn-ghost" href="#contact" data-topic="Team">Tell me when Team launches</a>
-        </article>
-        <article class="plan">
-          <h3>Enterprise</h3>
-          <p class="price">Contact sales</p>
-          <p class="price-sub">More than 50 machines, or custom terms</p>
-          <p class="plan-for">For organisations that need governance, retention and support.</p>
-          <p class="inherit">Everything in Team, plus:</p>
-          <ul class="ticks">
-            <li>Skills for AI governance and the software development lifecycle (SDLC) <span class="tag">planned</span></li>
-            <li>Long retention and audit export <span class="tag">planned</span></li>
-            <li>Help with deployment, and support</li>
-          </ul>
-          <a class="btn btn-ghost" href="#contact" data-topic="Enterprise">Contact sales</a>
+        <article class="plan plan-soon">
+          <h3>Team and Enterprise <span class="tag">coming</span></h3>
+          <p class="plan-for">Team: history from every machine on a hub you run yourself, with team Reports.</p>
+          <p class="plan-for">Enterprise: more than 50 machines, governance, retention and support.</p>
+          <div class="soon-actions">
+            <a class="btn btn-ghost" href="#contact" data-topic="Team">Tell me when Team launches</a>
+            <a class="btn btn-ghost" href="#contact" data-topic="Enterprise">Contact sales</a>
+          </div>
         </article>
       </div>
       <p class="plans-note">Prices in US dollars. Yearly plans cost ten months. When a paid plan ends, your data stays readable and nothing is deleted.</p>
@@ -343,7 +322,7 @@
       <details><summary>Does Conventions change my files?</summary><p>Only when you press Apply after the preview. It appends the text you saw to the project's CLAUDE.md, keeps a backup, and lets you undo. It never commits. Adding to each tool's own file, such as AGENTS.md or GEMINI.md, is coming soon.</p></details>
       <details><summary>Does it work with background subagents?</summary><p>Yes. Each subagent gets its own row, linked to the call that started it, with its own context gauge and tool calls.</p></details>
       <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table for each provider, always marked with ~. A model with no known price shows tokens only. Use them as a guide, not as a bill.</p></details>
-      <details><summary>What is free, and what do the plans add?</summary><p>Free watches all five tools, two live sessions at a time, with the live dashboard, needs-you queue, cost estimates and local History. Pro removes the session limit and adds drift, efficiency, Conventions, the system monitor and redaction. Team adds history across a team's machines; Enterprise adds governance, retention and custom terms.</p></details>
+      <details><summary>What is free, and what do the plans add?</summary><p>Free watches all five tools, two live sessions at a time, with the live dashboard, needs-you queue, cost estimates and local History. Pro removes the session limit and adds drift, efficiency, Conventions, the system monitor and redaction. Team (history across a team's machines) and Enterprise (governance, retention and custom terms) are coming.</p></details>
       <details><summary>Which AI tools does it work with?</summary><p>Claude Code, Codex CLI, Gemini CLI, opencode and Antigravity, connected from the app's first start. Other tools can send their sessions through OpenTelemetry or a simple JSON events format.</p></details>
       <details><summary>When can I get the app?</summary><p>It is launching soon for macOS; Windows is coming soon. Use the form below to hear when the download is ready.</p></details>
     </div>
