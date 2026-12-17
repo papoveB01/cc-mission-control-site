@@ -34,10 +34,10 @@
     <div class="nav-links">
       <a href="#shows">Every tool</a>
       <a href="#conventions">Conventions</a>
-      <a href="#how">How it works</a>
+      <a href="#efficiency">Efficiency</a>
+      <a href="#queue">Needs you</a>
       <a href="#privacy">Privacy</a>
       <a href="#plans">Plans</a>
-      <a href="#faq">Questions</a>
     </div>
     <div class="nav-end">
       <a class="btn" href="#get">Get the app</a>
@@ -70,6 +70,17 @@
     <div><dt>Secrets</dt><dd>Known token and key formats masked before storage</dd></div>
     <div><dt>Setup</dt><dd>One app, then Connect</dd></div>
   </dl>
+</section>
+
+<section class="wrap" aria-labelledby="apart-h">
+  <h2 id="apart-h" class="five-h">What sets it apart</h2>
+  <ul class="five">
+    <li><h3><a href="#shows">Every AI coding tool in one view</a></h3><p>Claude Code, Codex, Gemini CLI, opencode and Antigravity side by side, live, in one app.</p></li>
+    <li><h3><a href="#conventions">A score for your agents' instructions</a></h3><p>Conventions grades your instruction files out of 100 against 19 rules of agentic development and suggests the text that's missing.</p></li>
+    <li><h3><a href="#efficiency">Efficiency and drift</a></h3><p>Each finished task is rated against your own history, with the reasons, and a session that is losing track is flagged. Pro.</p></li>
+    <li><h3><a href="#queue">One queue for every agent that needs you</a></h3><p>Waiting, failed or running out of context, from any tool: it goes to the top, with what it is asking for.</p></li>
+    <li><h3><a href="#privacy">Private by design</a></h3><p>It runs on your machine, only watches, masks known secrets, and works offline with a pasted key.</p></li>
+  </ul>
 </section>
 
 <section id="shows" class="section wrap">
@@ -165,11 +176,11 @@
   </figure>
 </section>
 
-<section class="section wrap" aria-labelledby="stuck">
+<section id="queue" class="section wrap" aria-labelledby="stuck">
   <div class="split">
-    <div class="label"><p class="num">04</p><h2 id="stuck">When an agent is stuck</h2></div>
+    <div class="label"><p class="num">04</p><h2 id="stuck">Every agent that needs you, in one queue</h2></div>
     <div class="body example">
-      <p>An agent waiting on a permission prompt is easy to miss, in any tool. The dashboard puts it at the top and tells you which tool and agent is waiting and exactly what it is asking for. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. It never answers for you.</p>
+      <p>An agent waiting on a permission prompt is easy to miss, in any tool. When an agent is waiting for you, has just failed, or is running out of context, it moves to the top of one queue for all your tools. For a permission prompt, the queue shows which tool and agent is asking and exactly what it wants. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. It never answers for you.</p>
       <div class="panel" role="group" aria-label="Example permission wait">
         <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
         <div class="panel-grid">
@@ -186,25 +197,9 @@
   </div>
 </section>
 
-<section id="how" class="band-wash">
-  <div class="section wrap">
-    <div class="split">
-      <div class="label"><p class="num">05</p><h2>How it works</h2></div>
-      <div class="body">
-        <ol class="steps">
-          <li><span class="n" aria-hidden="true">1</span><h3>Install the app</h3><p>One app for macOS or Windows. Nothing else to install: no Node, no Python, no terminal commands.</p></li>
-          <li><span class="n" aria-hidden="true">2</span><h3>Connect your tools</h3><p>On first start the app finds the AI tools on your machine and lists what connecting each one changes. Nothing is written until you click Connect, and a backup is kept.</p></li>
-          <li><span class="n" aria-hidden="true">3</span><h3>Keep working</h3><p>Sessions from every tool appear as they start. Closing the window keeps recording from the menu bar or the tray.</p></li>
-        </ol>
-        <p class="flow">Your AI tools → hooks and telemetry → local recorder on 127.0.0.1:4317 → the app</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="privacy" class="section wrap">
   <div class="split">
-    <div class="label"><p class="num">06</p><h2>Privacy and safety</h2></div>
+    <div class="label"><p class="num">05</p><h2>Privacy and safety</h2></div>
     <div class="body">
       <p class="intro">Your code and prompts stay on your machine and your own hub (Team). The app never answers prompts or acts inside a session. It writes files only when you click Connect or Apply, with a backup.</p>
       <table class="facts-table">
@@ -219,6 +214,23 @@
     </div>
   </div>
 </section>
+
+<section id="how" class="band-wash">
+  <div class="section wrap">
+    <div class="split">
+      <div class="label"><p class="num">06</p><h2>How it works</h2></div>
+      <div class="body">
+        <ol class="steps">
+          <li><span class="n" aria-hidden="true">1</span><h3>Install the app</h3><p>One app for macOS or Windows. Nothing else to install: no Node, no Python, no terminal commands.</p></li>
+          <li><span class="n" aria-hidden="true">2</span><h3>Connect your tools</h3><p>On first start the app finds the AI tools on your machine and lists what connecting each one changes. Nothing is written until you click Connect, and a backup is kept.</p></li>
+          <li><span class="n" aria-hidden="true">3</span><h3>Keep working</h3><p>Sessions from every tool appear as they start. Closing the window keeps recording from the menu bar or the tray.</p></li>
+        </ol>
+        <p class="flow">Your AI tools → hooks and telemetry → local recorder on 127.0.0.1:4317 → the app</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section id="plans" class="section wrap" aria-labelledby="plans-h">
   <div class="split">
