@@ -33,9 +33,9 @@
     </a>
     <div class="nav-links">
       <a href="#shows">Every tool</a>
+      <a href="#queue">Needs you</a>
       <a href="#conventions">Conventions</a>
       <a href="#efficiency">Efficiency</a>
-      <a href="#queue">Needs you</a>
       <a href="#privacy">Privacy</a>
       <a href="#plans">Plans</a>
     </div>
@@ -76,9 +76,9 @@
   <h2 id="apart-h" class="five-h">What sets it apart</h2>
   <ul class="five">
     <li><h3><a href="#shows">Every AI coding tool in one view</a></h3><p>Claude Code, Codex, Gemini CLI, opencode and Antigravity side by side, live, in one app.</p></li>
+    <li><h3><a href="#queue">One queue for every agent that needs you</a></h3><p>Waiting, failed or running out of context, from any tool: it goes to the top, with what it is asking for.</p></li>
     <li><h3><a href="#conventions">A score for your agents' instructions</a></h3><p>Conventions grades your instruction files out of 100 against 19 rules of agentic development and suggests the text that's missing.</p></li>
     <li><h3><a href="#efficiency">Efficiency and drift</a></h3><p>Each finished task is rated against your own history, with the reasons, and a session that is losing track is flagged. Pro.</p></li>
-    <li><h3><a href="#queue">One queue for every agent that needs you</a></h3><p>Waiting, failed or running out of context, from any tool: it goes to the top, with what it is asking for.</p></li>
     <li><h3><a href="#privacy">Private by design</a></h3><p>It runs on your machine, only watches, masks known secrets, and works offline with a pasted key.</p></li>
   </ul>
 </section>
@@ -104,11 +104,32 @@
   </figure>
 </section>
 
+<section id="queue" class="section wrap" aria-labelledby="stuck">
+  <div class="split">
+    <div class="label"><p class="num">02</p><h2 id="stuck">Every agent that needs you, in one queue</h2></div>
+    <div class="body example">
+      <p>An agent waiting on a permission prompt is easy to miss, in any tool. When an agent is waiting for you, has just failed, or is running out of context, it moves to the top of one queue for all your tools. For a permission prompt, the queue shows which tool and agent is asking and exactly what it wants. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. Today it never answers for you.</p>
+      <p>Coming next: answer the prompt from the queue, without switching windows. It will be off until you turn it on, and every decision will be logged.</p>
+      <div class="panel" role="group" aria-label="Example permission wait">
+        <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
+        <div class="panel-grid">
+          <span class="k">Agent</span><span>reviewer, a subagent of main</span>
+          <span class="k">Tool</span><span>Bash</span>
+          <span class="k">Command</span><code>npm test -- --run</code>
+        </div>
+        <div class="rules">
+          <div class="rule"><code>Bash(npm test:*)</code><span>narrow</span></div>
+          <div class="rule broad"><code>Bash(npm:*)</code><span>broad: any npm command</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="conventions" class="band-white">
   <div class="section wrap">
     <div class="split">
-      <div class="label"><p class="num">02</p><h2>Conventions</h2></div>
+      <div class="label"><p class="num">03</p><h2>Conventions</h2></div>
       <div class="body">
         <p class="big-lede">Your agents follow their instruction files. Conventions checks whether those tell them enough.</p>
         <p class="sub-lede">Each AI tool reads its own instruction file: CLAUDE.md for Claude Code, AGENTS.md for Codex and opencode, GEMINI.md for Gemini CLI. For every project you work in, Conventions reads those files, with their skills and settings, and checks them against 19 rules of an agentic development process. Each project gets a score out of 100 and a list of what is covered and what is missing. Today it reads CLAUDE.md and AGENTS.md; GEMINI.md and a separate score for each tool are coming soon.</p>
@@ -160,7 +181,7 @@
 
 <section id="efficiency" class="section wrap" aria-labelledby="eff-h">
   <div class="split">
-    <div class="label"><p class="num">03</p><h2 id="eff-h">Efficiency and drift</h2></div>
+    <div class="label"><p class="num">04</p><h2 id="eff-h">Efficiency and drift</h2></div>
     <div class="body">
       <p class="intro">Two questions the terminal can't answer: was that task worth what it cost, and is this session still on track? Both come with Pro.</p>
       <div class="spec">
@@ -174,27 +195,6 @@
     <img class="shot" src="assets/efficiency-drift.jpg" width="1440" height="540" loading="lazy" alt="A Claude Code session in AI Mission Control. On the left, Drift risk: Elevated, with its reasons, Context at 74% and Compacted once, and buttons to copy a /compact line or a handoff. On the right, the Agents table: three agents in progress, Explore rated efficient 88, and general-purpose 3 rated wasteful 24 with its reasons: a file read 4 times without editing it and 3 failing retries of the same test command.">
     <figcaption>One finished task was efficient and one was wasteful, and it says why. The session itself shows elevated drift risk, with the text ready to paste.</figcaption>
   </figure>
-</section>
-
-<section id="queue" class="section wrap" aria-labelledby="stuck">
-  <div class="split">
-    <div class="label"><p class="num">04</p><h2 id="stuck">Every agent that needs you, in one queue</h2></div>
-    <div class="body example">
-      <p>An agent waiting on a permission prompt is easy to miss, in any tool. When an agent is waiting for you, has just failed, or is running out of context, it moves to the top of one queue for all your tools. For a permission prompt, the queue shows which tool and agent is asking and exactly what it wants. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. It never answers for you.</p>
-      <div class="panel" role="group" aria-label="Example permission wait">
-        <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
-        <div class="panel-grid">
-          <span class="k">Agent</span><span>reviewer, a subagent of main</span>
-          <span class="k">Tool</span><span>Bash</span>
-          <span class="k">Command</span><code>npm test -- --run</code>
-        </div>
-        <div class="rules">
-          <div class="rule"><code>Bash(npm test:*)</code><span>narrow</span></div>
-          <div class="rule broad"><code>Bash(npm:*)</code><span>broad: any npm command</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section id="privacy" class="section wrap">
@@ -230,7 +230,6 @@
     </div>
   </div>
 </section>
-
 
 <section id="plans" class="section wrap" aria-labelledby="plans-h">
   <div class="split">
