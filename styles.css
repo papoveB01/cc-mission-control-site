@@ -170,6 +170,10 @@ figure.wide { margin-top: 56px; }
 .plan-soon { background: transparent; border-top-color: var(--line-strong, var(--line)); }
 .plan-soon .soon-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
 [hidden] { display: none !important; }
+.your-email { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.your-email h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+.your-email p, .your-email li { color: var(--ink-2); font-size: 15px; }
+.your-email ul { margin: 10px 0 0 20px; display: grid; gap: 6px; }
 .prose h3 { font-size: 20px; font-weight: 600; margin: 36px 0 10px; }
 .prose p, .prose li { color: var(--ink-2); }
 .prose ul { margin: 12px 0 0 20px; display: grid; gap: 8px; }

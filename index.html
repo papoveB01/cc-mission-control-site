@@ -77,7 +77,7 @@
     <div><dt>Runs on</dt><dd>127.0.0.1 only</dd></div>
     <div><dt>Changes to your session</dt><dd>None. It never answers prompts or acts inside a session.</dd></div>
     <div><dt>Secrets</dt><dd>Known token and key formats masked before storage</dd></div>
-    <div><dt>Setup</dt><dd>One app, then Connect</dd></div>
+    <div><dt>Setup</dt><dd>One app, then Connect (Gemini CLI by hand for now)</dd></div>
   </dl>
 </section>
 
@@ -210,7 +210,7 @@
   <div class="split">
     <div class="label"><p class="num">05</p><h2>Privacy and safety</h2></div>
     <div class="body">
-      <p class="intro">Your code and prompts stay on your machine and your own hub (Team). The app never answers prompts or acts inside a session. It writes files only when you click Connect or Apply, with a backup.</p>
+      <p class="intro">Your code and prompts stay on your machine. The app never answers prompts or acts inside a session. It changes files only when you click Connect or Apply, and keeps a backup of any file of yours it edits.</p>
       <table class="facts-table">
         <tbody>
           <tr><th scope="row">Local only</th><td>Binds to 127.0.0.1 and rejects requests with a foreign Host or Origin, which blocks DNS-rebinding attacks.</td></tr>
@@ -231,7 +231,7 @@
       <div class="body">
         <ol class="steps">
           <li><span class="n" aria-hidden="true">1</span><h3>Install the app</h3><p>One app for macOS; Windows is coming soon. Nothing else to install: no Node, no Python, no terminal commands.</p></li>
-          <li><span class="n" aria-hidden="true">2</span><h3>Connect your tools</h3><p>On first start the app finds the AI tools on your machine and lists what connecting each one changes. Nothing is written until you click Connect, and a backup is kept.</p></li>
+          <li><span class="n" aria-hidden="true">2</span><h3>Connect your tools</h3><p>On first start the app finds the AI tools on your machine and lists what connecting each one changes. Nothing is written until you click Connect. For Claude Code and Codex it backs up the settings file it edits; for opencode and Antigravity it adds its own plugin files and replaces nothing. Gemini CLI is set up by hand for now; one-click Connect is coming.</p></li>
           <li><span class="n" aria-hidden="true">3</span><h3>Keep working</h3><p>Sessions from each connected tool appear as they start. Closing the window keeps recording from the menu bar.</p></li>
         </ol>
         <p class="flow">Your AI tools → hooks and telemetry → local recorder on 127.0.0.1:4317 → the app</p>
@@ -277,14 +277,14 @@
             <li>CSV export and tool and MCP server filters in Reports</li>
             <li>People's names, organisations and places in prompts and output masked on your machine (it can miss some), and terms you add</li>
           </ul>
-          <a class="btn" href="#contact" data-topic="Pro">Tell me when Pro launches</a>
+          <a class="btn" href="#contact" data-topic="Tell me when Pro launches">Tell me when Pro launches</a>
         </article>
         <article class="plan plan-soon">
           <h3>Team and Enterprise <span class="tag">coming</span></h3>
           <p class="plan-for">Team: history from every machine on a hub you run yourself, with team Reports.</p>
           <p class="plan-for">Enterprise: more than 50 machines, governance, retention and support.</p>
           <div class="soon-actions">
-            <a class="btn btn-ghost" href="#contact" data-topic="Team">Tell me when Team launches</a>
+            <a class="btn btn-ghost" href="#contact" data-topic="Tell me when Team launches">Tell me when Team launches</a>
             <a class="btn btn-ghost" href="#contact" data-topic="Enterprise">Contact sales</a>
           </div>
         </article>
@@ -299,7 +299,7 @@
     <div>
       <h2>Get the app</h2>
       <p>AI Mission Control for macOS is launching soon, with Windows coming soon after. Leave your email and we'll tell you when the download is ready.</p>
-      <p class="fine">The app connects Claude Code, Codex, Gemini CLI, opencode and Antigravity on its first start. Other tools can send events through OpenTelemetry or a simple JSON format.</p>
+      <p class="fine">The app offers to connect Claude Code, Codex, opencode and Antigravity on its first start. Gemini CLI is set up by hand for now. Other tools can send events through OpenTelemetry or a simple JSON format.</p>
     </div>
     <div>
       <div class="install-actions">
@@ -307,7 +307,7 @@
       </div>
       <dl class="install-notes">
         <div><dt>Runs on</dt><dd>macOS, as an app with its own window and a menu bar icon. Windows is coming soon.</dd></div>
-        <div><dt>Connecting</dt><dd>Each tool is connected through its own hooks or telemetry settings. The app shows what it changes, keeps a backup, and can disconnect any tool again.</dd></div>
+        <div><dt>Connecting</dt><dd>Each tool is connected through its own hooks or a plugin. The app shows what it changes before it writes, backs up any settings file it edits, and can disconnect any tool again. Gemini CLI is set up by hand for now.</dd></div>
         <div><dt>Free to start</dt><dd>Free watches all five tools, two live sessions at a time. No account needed.</dd></div>
       </dl>
     </div>
@@ -323,7 +323,7 @@
       <details><summary>Does it work with background subagents?</summary><p>Yes. Each subagent gets its own row, linked to the call that started it, with its own context gauge and tool calls.</p></details>
       <details><summary>How accurate are the costs?</summary><p>They are estimates from token counts and a dated price table for each provider, always marked with ~. A model with no known price shows tokens only. Use them as a guide, not as a bill.</p></details>
       <details><summary>What is free, and what do the plans add?</summary><p>Free watches all five tools, two live sessions at a time, with the live dashboard, needs-you queue, cost estimates and local History. Pro removes the session limit and adds drift, efficiency, Conventions, the system monitor and redaction. Team (history across a team's machines) and Enterprise (governance, retention and custom terms) are coming.</p></details>
-      <details><summary>Which AI tools does it work with?</summary><p>Claude Code, Codex CLI, Gemini CLI, opencode and Antigravity, connected from the app's first start. Other tools can send their sessions through OpenTelemetry or a simple JSON events format.</p></details>
+      <details><summary>Which AI tools does it work with?</summary><p>Claude Code, Codex CLI, opencode and Antigravity, connected from the app's first start, and Gemini CLI, set up by hand for now. Other tools can send their sessions through OpenTelemetry or a simple JSON events format.</p></details>
       <details><summary>When can I get the app?</summary><p>It is launching soon for macOS; Windows is coming soon. Use the form below to hear when the download is ready.</p></details>
     </div>
   </div>
@@ -345,6 +345,8 @@
           <select name="topic">
             <option>The desktop app</option>
             <option>Tell me when the Mac download is ready</option>
+            <option>Tell me when Pro launches</option>
+            <option>Tell me when Team launches</option>
             <option>Pro</option>
             <option>Team</option>
             <option>Enterprise</option>
@@ -364,8 +366,18 @@
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="fine">The form passes your message to our inbox through Web3Forms. We use it only to reply to you. For a "Tell me when…" topic, we send only your email address and the topic, email you once when it's ready, then delete your address within 30 days; if it doesn't ship, within 12 months. <a href="privacy.html">How to be removed sooner</a>.</p>
+        <p class="fine">The form passes your message to our inbox through Web3Forms. We use it only to reply to you. See <a href="#your-email">Your email</a> for the "Tell me when…" topics.</p>
       </form>
+      <div class="your-email" id="your-email">
+        <h3>Your email</h3>
+        <p>A "Tell me when…" topic is a request to hear from us once. For these, the form sends only your email address, the topic and a message if you write one.</p>
+        <ul>
+          <li><strong>Why:</strong> to send you one email when that thing is ready. No newsletter and no other updates.</li>
+          <li><strong>Who:</strong> the form passes it to our inbox through Web3Forms. The list is kept in that inbox.</li>
+          <li><strong>How long:</strong> we delete your address within 30 days after that email. If the thing you asked about doesn't ship, we delete it within 12 months.</li>
+          <li><strong>How to be removed sooner:</strong> reply to the email we send you, or send this form with the topic "Remove me from a list". We delete your address within 30 days and confirm by email, and we delete that request too once it's done.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
