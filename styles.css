@@ -62,6 +62,11 @@ p { margin: 0; }
 .hero h1 { max-width: 980px; font-weight: 500; font-size: clamp(42px, 6vw, 84px); line-height: 1.02; letter-spacing: -0.035em; }
 .hero-row { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; }
 .lede { flex: 1 1 420px; max-width: 600px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); }
+.tools { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
+.tools li { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; background: var(--white); }
+.ticon { width: 28px; height: 28px; background: var(--c, var(--ink)); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.tools li.soon { background: transparent; color: var(--muted); font-weight: 400; justify-content: flex-end; }
+.tools li.soon span { font-size: 13px; }
 .cta { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .cta .link { padding: 12px 0; }
 
