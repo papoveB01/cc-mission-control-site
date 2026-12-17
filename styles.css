@@ -93,6 +93,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .spec-row { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
 .spec-row h3 { flex: 1 1 220px; font-size: 19px; font-weight: 600; }
 .spec-row p { flex: 2 1 340px; color: var(--ink-2); }
+figure.wide { margin-top: 56px; }
 .pair { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
 
 /* Needs you example */

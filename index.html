@@ -32,7 +32,7 @@
       AI Mission Control
     </a>
     <div class="nav-links">
-      <a href="#shows">What it shows</a>
+      <a href="#shows">Every tool</a>
       <a href="#conventions">Conventions</a>
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
@@ -51,18 +51,18 @@
   <p class="kicker">A desktop app for macOS and Windows · works with Claude Code, Codex, Gemini CLI, opencode and Antigravity</p>
   <h1>Know what every AI agent on your machine is doing.</h1>
   <div class="hero-row">
-    <p class="lede">AI Mission Control watches your AI coding tools, Claude Code, Codex, Gemini CLI, opencode and Antigravity, in one live dashboard. It shows every session and subagent, how full each context window is, every tool call, and what the work costs. It runs on your machine, never answers prompts or acts inside a session, and writes files only when you click Connect or Apply, with a backup.</p>
+    <p class="lede">AI Mission Control puts Claude Code, Codex, Gemini CLI, opencode and Antigravity side by side in one live view: every session and subagent, how full each context window is, what the work costs, and whether it was worth it. It runs on your machine, never answers prompts or acts inside a session, and writes files only when you click Connect or Apply, with a backup.</p>
     <div class="cta">
       <a class="btn btn-lg" href="#get">Get the app</a>
-      <a class="link" href="#shows">See what it shows</a>
+      <a class="link" href="#shows">See every tool side by side</a>
     </div>
   </div>
 </section>
 
-<section class="wrap" aria-label="Dashboard screenshot">
+<section class="wrap" aria-label="The app, all sessions">
   <figure>
-    <img class="shot" src="assets/live-needs-you.jpg" width="1440" height="759" alt="The Live view in the AI Mission Control desktop app: an orange Needs you banner says fraud-scoring needs permission to use Edit, and its details panel lists the session, folder, task and what to do next; below it, the constellation of projects begins.">
-    <figcaption>Live view in the AI Mission Control desktop app. One session is paused on a permission prompt; the banner says which one, and Details says what to do.</figcaption>
+    <img class="shot" src="assets/every-tool.jpg" width="1440" height="676" alt="The View page of AI Mission Control, all sessions: summary tiles, then a table of five live sessions from five tools, Gemini CLI, Claude Code, Antigravity, Codex and opencode, each with its context bar, drift level, subagents, tasks, errors, cost and what it is doing now; ledger-service is at 74% context with drift elevated. On the right, one activity feed in plain words for all of them.">
+    <figcaption>Five sessions from five AI tools, in one table: context, drift, cost and what each one is doing now.</figcaption>
   </figure>
   <dl class="facts">
     <div><dt>Runs on</dt><dd>127.0.0.1 only</dd></div>
@@ -74,64 +74,38 @@
 
 <section id="shows" class="section wrap">
   <div class="split">
-    <div class="label"><p class="num">01</p><h2>What it shows</h2></div>
+    <div class="label"><p class="num">01</p><h2>Every tool, side by side</h2></div>
     <div class="body">
-      <p class="intro">When several agents work at once, the terminal shows you one stream of text. The dashboard gives each agent its own row.</p>
+      <p class="intro">Each AI tool reports in its own terminal, in its own way. The dashboard puts every session from every tool in one place, so you can compare them while they run.</p>
       <div class="spec">
+        <div class="spec-row"><h3>One view for every tool</h3><p>Sessions from every connected AI tool are tabs, marked with the tool's and the model's icon and grouped by project, with combined totals and one activity feed in plain language.</p></div>
         <div class="spec-row"><h3>Every agent, one row each</h3><p>Status, current task, what it is doing right now, a context bar, call count, cost and time. Agents that need you sort to the top.</p></div>
         <div class="spec-row"><h3>Context, per model</h3><p>Each gauge is scaled to the context window of the model that agent runs on. A session past 70% moves to the front of the list, so you can compact it in time.</p></div>
         <div class="spec-row"><h3>Every tool call</h3><p>Name, summary, status and duration, on a timeline that makes parallel work visible. Open any call to read its full input and output, with known token and key formats already masked.</p></div>
         <div class="spec-row"><h3>Cost, as an estimate</h3><p>Per agent, per session and per task, from token counts and a dated price table for each provider. A model with no known price shows its tokens, never a guessed cost.</p></div>
-        <div class="spec-row"><h3>Task efficiency</h3><p>Finished tasks are rated efficient, typical or wasteful against your own similar tasks, with the reasons: retries, repeated reads, tokens per action, cache reuse.</p></div>
-        <div class="spec-row"><h3>Every tool, side by side</h3><p>Sessions from every connected AI tool are tabs, marked with the tool's and the model's icon and grouped by project, with combined totals and one activity feed in plain language.</p></div>
       </div>
     </div>
   </div>
-  <div class="pair">
-    <figure>
-      <img class="shot-sm" src="assets/live-constellation.jpg" width="1440" height="759" loading="lazy" alt="The Live constellation in the AI Mission Control desktop app: summary tiles, then four project cards, each with a session globe whose ring shows context and running subagents around it; fraud-scoring is framed as needing you.">
-      <figcaption>Live, in the desktop app: one card per project, one globe per session. The ring is context; the dots are subagents.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot-sm" src="assets/all-sessions-graph.jpg" width="1440" height="759" loading="lazy" alt="The All sessions view in the AI Mission Control desktop app: summary tiles for needs you, active agents, tasks, errors, context peak and cost, a graph of sessions, and an activity feed showing permission requests.">
-      <figcaption>All sessions, in the desktop app: totals across the machine and a feed that says what happened, in words.</figcaption>
-    </figure>
-  </div>
+
+  <figure class="wide">
+    <img class="shot" src="assets/live-constellation.jpg" width="1440" height="884" loading="lazy" alt="The Live page of AI Mission Control: summary tiles for needs you, hot sessions, drift, errors, agents and today's cost, then one card per project with a session globe whose ring of ticks shows context. ledger-service is at 74%, past the 70% notch, with running subagents around it; its details panel is open on the right with context, tokens, cost, compactions, drift and each agent's calls.">
+    <figcaption>Live: one card per project, one globe per session. The ring is context, the notch marks 70%, and the dots are subagents. Click a globe for its details.</figcaption>
+  </figure>
 </section>
 
-<section class="section wrap" aria-labelledby="stuck">
-  <div class="split">
-    <div class="label"><p class="num">02</p><h2 id="stuck">When an agent is stuck</h2></div>
-    <div class="body example">
-      <p>An agent waiting on a permission prompt is easy to miss, in any tool. The dashboard puts it at the top and tells you which tool and agent is waiting and exactly what it is asking for. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. It never answers for you.</p>
-      <div class="panel" role="group" aria-label="Example permission wait">
-        <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
-        <div class="panel-grid">
-          <span class="k">Agent</span><span>reviewer, a subagent of main</span>
-          <span class="k">Tool</span><span>Bash</span>
-          <span class="k">Command</span><code>npm test -- --run</code>
-        </div>
-        <div class="rules">
-          <div class="rule"><code>Bash(npm test:*)</code><span>narrow</span></div>
-          <div class="rule broad"><code>Bash(npm:*)</code><span>broad: any npm command</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="conventions" class="band-white">
   <div class="section wrap">
     <div class="split">
-      <div class="label"><p class="num">03</p><h2>Conventions</h2></div>
+      <div class="label"><p class="num">02</p><h2>Conventions</h2></div>
       <div class="body">
         <p class="big-lede">Your agents follow their instruction files. Conventions checks whether those tell them enough.</p>
         <p class="sub-lede">Each AI tool reads its own instruction file: CLAUDE.md for Claude Code, AGENTS.md for Codex and opencode, GEMINI.md for Gemini CLI. For every project you work in, Conventions reads those files, with their skills and settings, and checks them against 19 rules of an agentic development process. Each project gets a score out of 100 and a list of what is covered and what is missing. Today it reads CLAUDE.md and AGENTS.md; GEMINI.md and a separate score for each tool are coming soon.</p>
       </div>
     </div>
     <figure class="conv-shot">
-      <img class="shot" src="assets/conventions-report.jpg" width="1440" height="703" loading="lazy" alt="The Conventions page in the AI Mission Control desktop app: four sample projects with scores from 0 to 54 out of 100; payments-api is open, showing its CLAUDE.md source and missing rules such as Risk tiers, with suggested text and an Add to CLAUDE.md button.">
-      <figcaption>Each project gets a score. payments-api covers roles, worktrees, tests and secrets, but has no risk tiers yet.</figcaption>
+      <img class="shot" src="assets/conventions-report.jpg" width="1440" height="720" loading="lazy" alt="The Conventions page of AI Mission Control: three projects with scores, ledger-service 72 of 100 Partial, search-indexer 84 Strong and web-checkout 38 Weak. ledger-service is open: its sources are CLAUDE.md and AGENTS.md; Independent review is covered, with the line in AGENTS.md that covers it; Risk tiers is missing, with suggested text and an Add to CLAUDE.md button.">
+      <figcaption>Each project gets a score. ledger-service has review covered in its AGENTS.md, but no risk tiers yet.</figcaption>
     </figure>
     <div class="four">
       <div><h3>Covered or missing</h3><p>Each rule says where your files already cover it. Hooks, deny rules and ask rules in your settings count too.</p></div>
@@ -166,9 +140,48 @@
         <p class="note">A local, deterministic checklist: no model calls and no network. Nothing about your projects leaves the machine.</p>
       </div>
       <figure>
-        <img class="shot-sm" src="assets/conventions-add.jpg" width="1440" height="759" loading="lazy" alt="The Add to CLAUDE.md preview in the AI Mission Control desktop app: the end of the existing file, then the Risk tiers section highlighted as added, with the target file path, a note that nothing is committed, and Cancel and Apply buttons.">
+        <img class="shot-sm" src="assets/conventions-add.jpg" width="1440" height="720" loading="lazy" alt="The Add to CLAUDE.md dialog in AI Mission Control: the end of the existing CLAUDE.md, then the Risk tiers section highlighted as added, a note that it writes to the project's CLAUDE.md on this machine and that nothing is committed, and Cancel and Apply buttons.">
         <figcaption>The preview before anything is written: the exact lines to append and the file they go to.</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section id="efficiency" class="section wrap" aria-labelledby="eff-h">
+  <div class="split">
+    <div class="label"><p class="num">03</p><h2 id="eff-h">Efficiency and drift</h2></div>
+    <div class="body">
+      <p class="intro">Two questions the terminal can't answer: was that task worth what it cost, and is this session still on track? Both come with Pro.</p>
+      <div class="spec">
+        <div class="spec-row"><h3>Task efficiency</h3><p>Each finished task is rated efficient, typical or wasteful against your own similar tasks from the same tool, with the reasons in plain words, such as a file read four times without an edit or the same command failing again and again.</p></div>
+        <div class="spec-row"><h3>Drift risk</h3><p>Warning signs that a session is losing track: a context window past 70%, compactions, and errors such as calls to tools that don't exist. It is not hallucination detection.</p></div>
+        <div class="spec-row"><h3>What to do next</h3><p>It prepares the text to act on, such as a handoff brief to start fresh or, in Claude Code, a /compact line. You paste it; the app never types into a session.</p></div>
+      </div>
+    </div>
+  </div>
+  <figure class="wide">
+    <img class="shot" src="assets/efficiency-drift.jpg" width="1440" height="540" loading="lazy" alt="A Claude Code session in AI Mission Control. On the left, Drift risk: Elevated, with its reasons, Context at 74% and Compacted once, and buttons to copy a /compact line or a handoff. On the right, the Agents table: three agents in progress, Explore rated efficient 88, and general-purpose 3 rated wasteful 24 with its reasons: a file read 4 times without editing it and 3 failing retries of the same test command.">
+    <figcaption>One finished task was efficient and one was wasteful, and it says why. The session itself shows elevated drift risk, with the text ready to paste.</figcaption>
+  </figure>
+</section>
+
+<section class="section wrap" aria-labelledby="stuck">
+  <div class="split">
+    <div class="label"><p class="num">04</p><h2 id="stuck">When an agent is stuck</h2></div>
+    <div class="body example">
+      <p>An agent waiting on a permission prompt is easy to miss, in any tool. The dashboard puts it at the top and tells you which tool and agent is waiting and exactly what it is asking for. Where the tool has permission rules, as Claude Code does, it shows the rules that would allow it and how broad each one is. It never answers for you.</p>
+      <div class="panel" role="group" aria-label="Example permission wait">
+        <div class="panel-head"><strong>Permission wait</strong><span>1 min 12 s</span></div>
+        <div class="panel-grid">
+          <span class="k">Agent</span><span>reviewer, a subagent of main</span>
+          <span class="k">Tool</span><span>Bash</span>
+          <span class="k">Command</span><code>npm test -- --run</code>
+        </div>
+        <div class="rules">
+          <div class="rule"><code>Bash(npm test:*)</code><span>narrow</span></div>
+          <div class="rule broad"><code>Bash(npm:*)</code><span>broad: any npm command</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -176,7 +189,7 @@
 <section id="how" class="band-wash">
   <div class="section wrap">
     <div class="split">
-      <div class="label"><p class="num">04</p><h2>How it works</h2></div>
+      <div class="label"><p class="num">05</p><h2>How it works</h2></div>
       <div class="body">
         <ol class="steps">
           <li><span class="n" aria-hidden="true">1</span><h3>Install the app</h3><p>One app for macOS or Windows. Nothing else to install: no Node, no Python, no terminal commands.</p></li>
@@ -191,7 +204,7 @@
 
 <section id="privacy" class="section wrap">
   <div class="split">
-    <div class="label"><p class="num">05</p><h2>Privacy and safety</h2></div>
+    <div class="label"><p class="num">06</p><h2>Privacy and safety</h2></div>
     <div class="body">
       <p class="intro">Your code and prompts stay on your machine and your own hub (Team). The app never answers prompts or acts inside a session. It writes files only when you click Connect or Apply, with a backup.</p>
       <table class="facts-table">
@@ -209,7 +222,7 @@
 
 <section id="plans" class="section wrap" aria-labelledby="plans-h">
   <div class="split">
-    <div class="label"><p class="num">06</p><h2 id="plans-h">Plans</h2></div>
+    <div class="label"><p class="num">07</p><h2 id="plans-h">Plans</h2></div>
     <div class="body">
       <p class="intro">Every plan is the same desktop app. Free watches every AI tool, two live sessions at a time; the paid plans unlock the rest.</p>
       <div class="plans">
@@ -304,7 +317,7 @@
 
 <section class="wrap" style="padding-bottom: 112px" aria-labelledby="faq">
   <div class="split">
-    <div class="label"><p class="num">07</p><h2 id="faq">Questions</h2></div>
+    <div class="label"><p class="num">08</p><h2 id="faq">Questions</h2></div>
     <div class="body faq">
       <details open><summary>Will it slow my AI tools down?</summary><p>No. Hooks post to the local recorder and always get an empty response. Token usage is read from each tool's own transcripts and telemetry afterwards, not from inside your session.</p></details>
       <details><summary>Does Conventions change my files?</summary><p>Only when you press Apply after the preview. It appends the text you saw to the project's CLAUDE.md, keeps a backup, and lets you undo. It never commits. Adding to each tool's own file, such as AGENTS.md or GEMINI.md, is coming soon.</p></details>
@@ -319,7 +332,7 @@
 
 <section id="contact" class="wrap" style="padding-bottom: 112px" aria-labelledby="contact-h">
   <div class="split">
-    <div class="label"><p class="num">08</p><h2 id="contact-h">Contact</h2></div>
+    <div class="label"><p class="num">09</p><h2 id="contact-h">Contact</h2></div>
     <div class="body">
       <p class="intro">Questions about a plan, a team setup, or something else? Send a note and we'll reply by email.</p>
       <!-- Delivery: Web3Forms forwards submissions by email. The access key is public by design; it only identifies the inbox. Without JavaScript the form posts directly. -->
@@ -361,7 +374,7 @@
     <div class="about">
       <strong>AI Mission Control</strong>
       <span>An independent product, not affiliated with or endorsed by Anthropic, OpenAI, Google or the makers of the other tools it works with. Product names are trademarks of their owners.</span>
-      <span>Screenshots show a demo with sample projects.</span>
+      <span>Images of the app are redrawn from its screens, with sample projects and data.</span>
       <span>© 2026 AI Mission Control</span>
     </div>
     <nav aria-label="Footer">
